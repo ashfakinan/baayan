@@ -1,0 +1,6 @@
+{
+  "name": "BAAYAN — বয়ান",
+  "description": "তরুণ বাংলাদেশিদের জন্য বাংলায় টেক, এআই, বিজনেস ও স্পোর্টসের নিরপেক্ষ খবর।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

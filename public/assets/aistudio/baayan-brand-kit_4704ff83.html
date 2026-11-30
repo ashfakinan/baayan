@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAAYAN Brand Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;800&family=Hind+Siliguri:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1B1464;--ink:#0E0B2B;--yellow:#FFD23F;--paper:#F6F5FF;--line:#DAD7F5;--tech:#22D3EE;--ai:#A78BFA;--biz:#FB923C;--sport:#34D399}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px}
+h1,h2,h3{font-family:'Anek Bangla','Hind Siliguri',sans-serif;font-weight:800;line-height:1.2}
+.en{font-family:'Space Grotesk',sans-serif}
+section{padding:56px 20px;max-width:980px;margin:0 auto}
+h2{font-size:30px;margin-bottom:6px}
+.sub{color:#55507F;margin-bottom:28px;max-width:60ch}
+.hero{background:var(--indigo);color:#fff;padding:72px 20px 64px}
+.hero .in{max-width:980px;margin:0 auto}
+.hero svg{width:min(420px,80%);height:auto;display:block;margin-bottom:28px}
+.hero p{color:#CFCBFF;max-width:52ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{font-size:19px;margin-bottom:6px}
+.tile{border-radius:14px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;border:1px solid var(--line)}
+.tile svg{height:64px;width:auto;max-width:100%}
+.tile.icon svg{height:88px}
+button{font:inherit;font-size:14px;font-weight:500;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:6px 16px;cursor:pointer}
+button:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+button:focus-visible,.sw:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.sw i{display:block;height:84px}
+.sw span{display:block;padding:10px 14px;font-size:14px}
+.sw b{display:block;font-size:16px}
+.cw{container-type:inline-size}
+.card{aspect-ratio:1;background:var(--indigo);border-radius:5cqw;padding:8cqw;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;right:-18cqw;top:-18cqw;width:50cqw;height:50cqw;border-radius:50%;background:var(--c);opacity:.18}
+.card .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.card .top svg{height:10cqw;width:auto}
+.tag{background:var(--c);color:var(--ink);font-weight:600;font-size:4.2cqw;padding:.6cqw 4cqw;border-radius:99px}
+.card h3{font-size:10.5cqw;position:relative;z-index:1}
+.card .bot{display:flex;justify-content:space-between;align-items:flex-end;font-size:3.6cqw;color:#CFCBFF;position:relative;z-index:1}
+.st{display:inline-flex;align-items:center;gap:1.4cqw;color:#fff;font-weight:600}
+.st:before{content:"";width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--s)}
+.card .bot svg{height:6cqw;width:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--s);font-weight:600}
+.pill:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--s)}
+.cover{background:var(--indigo);border-radius:14px;aspect-ratio:820/312;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 7%}
+.cover svg{width:46%;height:auto;position:relative;z-index:1}
+.cover .b{position:absolute;border-radius:50%}
+.avatar{width:120px;height:120px;border-radius:50%;overflow:hidden}
+.avatar svg{width:100%;height:100%;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#ECEAFF}
+.dd{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.do{border-left:5px solid var(--sport)}.dont{border-left:5px solid #F43F5E}
+pre{background:var(--ink);color:#E6E3FF;padding:18px;border-radius:14px;overflow:auto;font-size:13px;line-height:1.5;margin-bottom:12px}
+.x{margin-top:32px;font-size:14px;color:#55507F}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<div id="heroLogo"></div>
+<h1 style="font-size:34px;margin-bottom:10px">ব্র্যান্ড কিট</h1>
+<p>তরুণ বাংলাদেশিদের জন্য টেক, এআই ও বিজনেসের খবর। আধুনিক, পরিষ্কার, নিরপেক্ষ। এই কিটে লোগো, রং, ফন্ট, কার্ড টেমপ্লেট, ভয়েস আর ট্রাস্ট টেক্সট একসাথে আছে।</p>
+<p class="en" style="margin-top:10px;font-size:14px">BAAYAN Brand Kit v1.0</p>
+</div></header>
+
+<section>
+<h2>ব্র্যান্ডের সারকথা</h2>
+<p class="sub">কোনো ট্যাগলাইন নেই। ব্র্যান্ড নিজেই কথা বলবে।</p>
+<div class="grid">
+<div class="box"><h3>আমরা কী</h3>বাংলায় টেক, এআই, বিজনেস ও স্পোর্টসের নিরপেক্ষ খবরের প্ল্যাটফর্ম।</div>
+<div class="box"><h3>কার জন্য</h3>১৬–৩০ বছরের তরুণ, যারা প্রযুক্তি ও বিজনেস নিয়ে আপডেটেড থাকতে চায়।</div>
+<div class="box"><h3>প্রতিশ্রুতি</h3>তথ্য আগে, মতামত নয়। কোন খবর নিশ্চিত আর কোনটা নয়, সেটা পরিষ্কার বলা।</div>
+<div class="box"><h3>ব্যক্তিত্ব</h3>দ্রুত, স্মার্ট, সোজাসাপ্টা, বিশ্বাসযোগ্য। বন্ধুর মতো, কিন্তু কখনো চটুল নয়।</div>
+</div>
+<p class="x">নামের অর্থ: বয়ান মানে বিবরণ বা বর্ণনা। ঘটনা যেমন, তেমনভাবে বলা।</p>
+</section>
+
+<section>
+<h2>লোগো</h2>
+<p class="sub">আইকন একটি স্পিচ বাবল, ভেতরে একটি হলুদ বিন্দু। বিন্দুটি "ব্রেকিং পয়েন্ট" বা মূল তথ্যের প্রতীক। একটি সরল আকার, প্রোফাইল ছবিতেও পরিষ্কার দেখায়।</p>
+<div class="grid" id="logoGrid"></div>
+<div class="grid" style="margin-top:16px">
+<div class="box"><h3>ক্লিয়ার স্পেস</h3>লোগোর চারপাশে আইকনের উচ্চতার অর্ধেক পরিমাণ ফাঁকা রাখুন।</div>
+<div class="box"><h3>ন্যূনতম সাইজ</h3>ওয়ার্ডমার্ক ৯০px চওড়া, আইকন ২৪px। এর ছোট করবেন না।</div>
+<div class="box"><h3>করবেন না</h3>লোগো ঘোরানো, রং বদলানো, ছায়া দেওয়া বা বাবল থেকে বিন্দু সরানো।</div>
+</div>
+<p class="x">নোট: ওয়ার্ডমার্ক SVG-তে Anek Bangla ফন্ট ব্যবহৃত। ছাপা বা Canva/Figma-তে নিলে ফন্ট ইনস্টল করুন অথবা টেক্সটকে আউটলাইনে রূপান্তর করুন। আইকন SVG ফন্ট ছাড়াই কাজ করে।</p>
+</section>
+
+<section>
+<h2>রং</h2>
+<p class="sub">গাঢ় ইন্ডিগোর সাথে সিগন্যাল হলুদ। বাংলাদেশের নিউজ পেজের লাল-নীল থেকে আলাদা, ফিডে চোখে পড়ে। রঙে ক্লিক করলে হেক্স কপি হবে।</p>
+<div class="grid" id="colors"></div>
+<h3 style="margin:28px 0 12px;font-size:21px">ক্যাটাগরি রং</h3>
+<div class="grid" id="cats"></div>
+</section>
+
+<section>
+<h2>ফন্ট</h2>
+<p class="sub">তিনটি ফ্রি Google Fonts। মোবাইল স্ক্রিনে টেস্ট করে নেওয়া ভালো।</p>
+<div class="grid">
+<div class="box"><div style="font-family:'Anek Bangla';font-weight:800;font-size:44px;line-height:1.2">বয়ান</div><b>Anek Bangla ExtraBold</b><br>শিরোনাম, লোগো, কার্ডের বড় লেখা</div>
+<div class="box"><div style="font-size:30px;line-height:1.4">প্রযুক্তির খবর সহজ ভাষায়</div><b>Hind Siliguri Regular/Medium/SemiBold</b><br>বডি টেক্সট, ক্যাপশন, ওয়েবসাইট</div>
+<div class="box"><div class="en" style="font-weight:700;font-size:36px">AI 2026</div><b>Space Grotesk</b><br>ইংরেজি শব্দ, সংখ্যা, ওয়েবসাইটের মেনু</div>
+</div>
+<h3 style="margin:28px 0 12px;font-size:21px">টাইপ স্কেল</h3>
+<table>
+<tr><th>ব্যবহার</th><th>ফন্ট</th><th>কার্ডে (১০৮০px)</th></tr>
+<tr><td>শিরোনাম</td><td>Anek Bangla 800</td><td>112px</td></tr>
+<tr><td>ক্যাটাগরি ট্যাগ</td><td>Hind Siliguri 600</td><td>44px</td></tr>
+<tr><td>স্ট্যাটাস ও সূত্র</td><td>Hind Siliguri 500/600</td><td>38px</td></tr>
+<tr><td>ক্যাপশন (ওয়েব)</td><td>Hind Siliguri 400</td><td>১৬–১৮px, লাইন-হাইট ১.৬৫</td></tr>
+</table>
+</section>
+
+<section>
+<h2>খবরের কার্ড টেমপ্লেট</h2>
+<p class="sub">অটোমেশনের জন্য বানানো: প্রতিটি কার্ডে শুধু চারটি জিনিস বদলায়। ক্যাটাগরি, শিরোনাম, স্ট্যাটাস, সূত্র। নিচের কার্ডগুলো নমুনা, সত্যিকারের খবর নয়।</p>
+<div class="grid" id="cards" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+<h3 style="margin:28px 0 12px;font-size:21px">স্ট্যাটাস লেবেল</h3>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<span class="pill" style="--s:#34D399">নিশ্চিত</span>
+<span class="pill" style="--s:#FBBF24">আপডেট চলছে</span>
+<span class="pill" style="--s:#F43F5E">অনিশ্চিত</span>
+</div>
+<p class="x">নিয়ম: একাধিক নির্ভরযোগ্য সূত্রে মিললে "নিশ্চিত"। একটি সূত্র বা ঘটনা চলমান হলে "আপডেট চলছে"। সূত্র অস্পষ্ট হলে "অনিশ্চিত"।</p>
+<h3 style="margin:28px 0 12px;font-size:21px">সাইজ</h3>
+<table>
+<tr><th>ফরম্যাট</th><th>সাইজ</th></tr>
+<tr><td>Instagram পোস্ট (পছন্দের)</td><td>1080 × 1350</td></tr>
+<tr><td>Instagram/Facebook স্কয়ার</td><td>1080 × 1080</td></tr>
+<tr><td>স্টোরি/রিল কভার</td><td>1080 × 1920</td></tr>
+<tr><td>Facebook লিংক/শেয়ার ইমেজ</td><td>1200 × 630</td></tr>
+<tr><td>প্রোফাইল ছবি</td><td>400 × 400 (মাঝখানে গোল ক্রপ)</td></tr>
+<tr><td>Facebook কভার</td><td>820 × 312</td></tr>
+</table>
+</section>
+
+<section>
+<h2>সোশ্যাল অ্যাসেট</h2>
+<p class="sub">প্রোফাইল ছবি ও ফেসবুক কভারের নমুনা।</p>
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px">
+<div class="avatar" id="avatar"></div>
+<div style="flex:1;min-width:240px"><b>হ্যান্ডেল প্রস্তাব</b> (আগে চেক করে নিন)<br><span class="en">baayan.bd · baayannews · baayan.news</span></div>
+</div>
+<div class="cover"><div class="b" style="width:46%;aspect-ratio:1;right:-8%;top:-30%;background:#FFD23F;opacity:.16"></div><div class="b" style="width:22%;aspect-ratio:1;right:14%;bottom:-18%;background:#A78BFA;opacity:.35"></div><div id="coverLogo" style="width:100%"></div></div>
+<h3 style="margin:28px 0 12px;font-size:21px">বায়ো (ট্যাগলাইন নয়, প্রোফাইল পরিচিতি)</h3>
+<div class="grid">
+<div class="box"><b>Instagram / Facebook</b><br>টেক, এআই, বিজনেস আর স্পোর্টসের খবর। সহজ বাংলায়, নিরপেক্ষভাবে।</div>
+<div class="box"><b>ওয়েবসাইট (ছোট)</b><br>তরুণদের জন্য বাংলায় টেক, এআই ও বিজনেসের নিরপেক্ষ খবর।</div>
+</div>
+</section>
+
+<section>
+<h2>ভয়েস গাইড</h2>
+<p class="sub">শিরোনাম ছোট, সাধারণ ভাষায়, আবেগী শব্দ ছাড়া। জনপ্রিয় ইংরেজি টেক শব্দ (AI, চিপ, স্টার্টআপ) যেমন বলা হয় তেমনই রাখুন।</p>
+<div class="dd">
+<div class="box do"><b>করবেন</b><br>"নতুন এআই মডেল চালু, দাম অর্ধেক"<br>সংখ্যা ও সূত্র স্পষ্ট দিন।<br>যা জানা নেই, সরাসরি লিখুন: "এখনো নিশ্চিত নয়"।</div>
+<div class="box dont"><b>করবেন না</b><br>"আপনি বিশ্বাসই করবেন না কী হয়েছে!"<br>ক্লিকবেইট, ভয় বা উত্তেজনা বাড়ানো শব্দ।<br>মতামত বা পক্ষপাতমূলক বিশেষণ।</div>
+</div>
+</section>
+
+<section>
+<h2>ট্রাস্ট টেক্সট (ওয়েবসাইটের জন্য)</h2>
+<p class="sub">কপি করে ব্যবহার করুন। প্রয়োজনে নিজের মতো সংশোধন করবেন।</p>
+<div class="grid">
+<div class="box"><h3>আমাদের সম্পর্কে</h3>বয়ান তরুণ বাংলাদেশিদের জন্য একটি বাংলা সংবাদ প্ল্যাটফর্ম। আমরা টেক, এআই, বিজনেস ও স্পোর্টসের খবর সহজ ভাষায় জানাই। আমাদের কাজ তথ্য পৌঁছে দেওয়া, কী ভাবতে হবে তা বলে দেওয়া নয়।</div>
+<div class="box"><h3>সংশোধন নীতি</h3>ভুল ধরা পড়লে আমরা দ্রুত সংশোধন করি এবং খবরে সংশোধনের কথা উল্লেখ করি। ভুল জানাতে যোগাযোগ করুন।</div>
+<div class="box"><h3>স্বয়ংক্রিয় প্রযুক্তি সংক্রান্ত নোট</h3>বয়ানের খবর স্বয়ংক্রিয় প্রযুক্তির সাহায্যে সংকলিত ও সাজানো হয়। প্রতিটি খবরে মূল সূত্রের নাম দেওয়া থাকে।</div>
+<div class="box"><h3>সূত্র নীতি</h3>আমরা প্রতিষ্ঠিত ও পরিচিত সূত্র থেকে খবর নিই। সূত্র অস্পষ্ট হলে খবরে "অনিশ্চিত" লেবেল থাকে।</div>
+</div>
+</section>
+
+<section>
+<h2>ডিজাইন টোকেন</h2>
+<p class="sub">এটি অন্য এআই বা কোডে (GitHub Actions, কার্ড জেনারেটর) সরাসরি দেওয়ার জন্য।</p>
+<pre id="tok"></pre>
+<button onclick="cp(document.getElementById('tok').textContent)">টোকেন কপি করুন</button>
+</section>
+
+<script>
+const C={indigo:'#1B1464',yellow:'#FFD23F',paper:'#F6F5FF',ink:'#0E0B2B'};
+const icon=(bg,fg,dot)=>`<rect width="100" height="100" rx="26" fill="${bg}"/><path d="M26 28H74a8 8 0 0 1 8 8V58a8 8 0 0 1-8 8H52L36 80V66H26a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8Z" fill="${fg}"/><circle cx="50" cy="47" r="8" fill="${dot}"/>`;
+const V={
+ primary:{bg:C.indigo,fg:C.yellow,dot:C.indigo,t:C.indigo},
+ reverse:{bg:C.yellow,fg:C.indigo,dot:C.yellow,t:'#fff'},
+ mono:{bg:C.ink,fg:C.paper,dot:C.ink,t:C.ink}
+};
+function logo(k,full=true){const v=V[k];
+ const txt=full?`<text x="120" y="73" font-family="Anek Bangla,Hind Siliguri,sans-serif" font-weight="800" font-size="70" fill="${v.t}">বয়ান</text>`:'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full?272:100} 100" role="img" aria-label="BAAYAN বয়ান">${icon(v.bg,v.fg,v.dot)}${txt}</svg>`}
+function dl(name,svg){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download=name;a.click()}
+function cp(t,b){navigator.clipboard&&navigator.clipboard.writeText(t)}
+document.getElementById('heroLogo').innerHTML=logo('reverse');
+document.getElementById('coverLogo').innerHTML=logo('reverse');
+document.getElementById('avatar').innerHTML=logo('primary',false);
+const L=[['primary',true,'#fff','প্রাইমারি (হালকা ব্যাকগ্রাউন্ড)'],['reverse',true,C.indigo,'রিভার্স (গাঢ় ব্যাকগ্রাউন্ড)'],['mono',true,'#fff','মনো (এক রং)'],['primary',false,'#fff','আইকন'],['reverse',false,C.indigo,'আইকন রিভার্স']];
+const lg=document.getElementById('logoGrid');
+L.forEach(([k,f,bg,n],i)=>{const d=document.createElement('div');d.className='tile'+(f?'':' icon');d.style.background=bg;d.style.color=bg===C.indigo?'#fff':C.ink;
+ d.innerHTML=logo(k,f)+`<span>${n}</span><button>SVG ডাউনলোড</button>`;
+ d.querySelector('button').onclick=()=>dl(`baayan-${k}${f?'':'-icon'}.svg`,logo(k,f));lg.appendChild(d)});
+const cols=[['ইন্ডিগো','Primary',C.indigo,'#fff'],['সিগন্যাল হলুদ','Accent',C.yellow,C.ink],['পেপার','Background',C.paper,C.ink],['ইংক','Text',C.ink,'#fff']];
+document.getElementById('colors').innerHTML=cols.map(c=>`<button class="sw" onclick="cp('${c[2]}')"><i style="background:${c[2]}"></i><span><b>${c[0]}</b><span class="en">${c[2]} · ${c[1]}</span></span></button>`).join('');
+const cats=[['টেক','Tech','#22D3EE'],['এআই','AI','#A78BFA'],['বিজনেস','Business','#FB923C'],['স্পোর্টস','Sports','#34D399']];
+document.getElementById('cats').innerHTML=cats.map(c=>`<button class="sw" onclick="cp('${c[2]}')"><i style="background:${c[2]}"></i><span><b>${c[0]}</b><span class="en">${c[2]} · ${c[1]}</span></span></button>`).join('');
+const cards=[[cats[0],'অ্যাপল আনছে নতুন এআই-সক্ষম আইফোন','নিশ্চিত','#34D399','সূত্র: কোম্পানির ঘোষণা'],[cats[1],'নতুন এআই মডেল: কী বদলাল, কী বাকি','আপডেট চলছে','#FBBF24','সূত্র: প্রযুক্তি সংবাদমাধ্যম'],[cats[2],'বড় টেক কোম্পানির আয়ে নতুন রেকর্ড','নিশ্চিত','#34D399','সূত্র: আর্থিক প্রতিবেদন'],[cats[3],'চ্যাম্পিয়ন্স লিগে আজ রাতের বড় ম্যাচ','নিশ্চিত','#34D399','সূত্র: আয়োজক কমিটি']];
+document.getElementById('cards').innerHTML=cards.map(c=>`<div class="cw"><div class="card" style="--c:${c[0][2]}"><div class="top">${logo('reverse',false)}<span class="tag">${c[0][0]}</span></div><h3>${c[1]}</h3><div class="bot"><div><span class="st" style="--s:${c[3]}">${c[2]}</span><br>${c[4]}</div>${logo('reverse')}</div></div></div>`).join('');
+document.getElementById('tok').textContent=JSON.stringify({brand:'BAAYAN',name_bn:'বয়ান',colors:{indigo:C.indigo,yellow:C.yellow,paper:C.paper,ink:C.ink,categories:{tech:'#22D3EE',ai:'#A78BFA',business:'#FB923C',sports:'#34D399'},status:{confirmed:'#34D399',updating:'#FBBF24',unconfirmed:'#F43F5E'}},fonts:{headline:'Anek Bangla 800',body:'Hind Siliguri 400/500/600',latin:'Space Grotesk 500/700'},card:{sizes:['1080x1350','1080x1080','1080x1920'],background:C.indigo,padding:'8%',radius:'5%',headline_size:'10.5% of width',fields:['category','headline','status','source']},logo_files:['baayan-primary.svg','baayan-reverse.svg','baayan-mono.svg','baayan-primary-icon.svg']},null,2);
+</script>
+</body>
+</html>

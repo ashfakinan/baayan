@@ -1,0 +1,169 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Bootstrapped admin check requiring verified email (prevents email spoofing)
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'ashfakinan60@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidArticle(data) {
+      return data.keys().hasAll([
+          'title', 'summary', 'body', 'category', 'verificationStatus',
+          'imageUrl', 'origin', 'autoStatus', 'sourceName', 'sourceUrl',
+          'sourceHash', 'fetchedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'summary', 'body', 'category', 'verificationStatus',
+          'imageUrl', 'origin', 'autoStatus', 'sourceName', 'sourceUrl',
+          'sourceHash', 'fetchedAt', 'correctionNote', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 240
+        && data.summary is string && data.summary.size() >= 3 && data.summary.size() <= 600
+        && data.body is string && data.body.size() >= 3 && data.body.size() <= 25000
+        && data.category is string && data.category in ['tech', 'ai', 'biz', 'sport', 'jobs']
+        && data.verificationStatus is string && data.verificationStatus in ['নিশ্চিত', 'আপডেট চলছে', 'অনিশ্চিত']
+        && data.imageUrl is string && data.imageUrl.size() <= 1000
+        && data.origin is string && data.origin in ['manual', 'auto']
+        && data.autoStatus is string && data.autoStatus in ['published', 'draft']
+        && data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 160
+        && data.sourceUrl is string && data.sourceUrl.size() <= 1000
+        && data.sourceHash is string && data.sourceHash.size() >= 4 && data.sourceHash.size() <= 128 && data.sourceHash.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.fetchedAt is string && data.fetchedAt.size() >= 1 && data.fetchedAt.size() <= 80
+        && (!('correctionNote' in data) || (data.correctionNote is string && data.correctionNote.size() <= 600))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAutomationSetting(data) {
+      return data.keys().hasAll(['autoPublish', 'updatedAt'])
+        && data.keys().hasOnly(['autoPublish', 'updatedAt'])
+        && data.autoPublish is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStaticPages(data) {
+      return data.keys().hasAll(['about', 'correction', 'automation', 'source', 'updatedAt'])
+        && data.keys().hasOnly(['about', 'correction', 'automation', 'source', 'updatedAt'])
+        && data.about is string && data.about.size() <= 4000
+        && data.correction is string && data.correction.size() <= 4000
+        && data.automation is string && data.automation.size() <= 4000
+        && data.source is string && data.source.size() <= 4000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'plan', 'joined'])
+        && data.keys().hasOnly(['uid', 'name', 'email', 'plan', 'joined'])
+        && data.uid == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.plan is string && data.plan in ['Free', 'Student Plus', 'Pro Reader']
+        && data.joined is string && data.joined.size() >= 1 && data.joined.size() <= 40;
+    }
+
+    // --- Collection Rules ---
+
+    // Connectivity health-check document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Server-enforced admin verification gate (readable only by verified admin)
+    match /settings/admin_gate {
+      allow get: if isAdmin();
+      allow write: if false;
+    }
+
+    // News articles: public reads only published articles; verified admin has full access
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().autoStatus == 'published' || isAdmin());
+      allow list: if existing().autoStatus == 'published' || isAdmin();
+      allow create: if isValidId(articleId)
+        && isAdmin()
+        && isValidArticle(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(articleId)
+        && isAdmin()
+        && isValidArticle(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summary', 'body', 'category', 'verificationStatus',
+          'imageUrl', 'autoStatus', 'sourceName', 'sourceUrl',
+          'correctionNote', 'updatedAt'
+        ]);
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    // Settings documents (automation toggle and static trust pages)
+    match /settings/automation {
+      allow get: if true;
+      allow create, update: if isAdmin()
+        && isValidAutomationSetting(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /settings/pages {
+      allow get: if true;
+      allow create, update: if isAdmin()
+        && isValidStaticPages(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // User profiles: PII isolated to owner or verified admin; plan is immutable by client
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && request.auth.token.email_verified == true
+        && isValidUserProfile(incoming(), userId)
+        && incoming().plan == 'Free';
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && request.auth.token.email_verified == true
+        && isValidUserProfile(incoming(), userId)
+        && incoming().plan == existing().plan
+        && incoming().uid == existing().uid
+        && incoming().joined == existing().joined
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email']);
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+  }
+}

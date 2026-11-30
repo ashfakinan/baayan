@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "A Bengali news article published manually or via automated workflow.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240,
+          "description": "Article headline in Bengali."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600,
+          "description": "Short deck or summary."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 25000,
+          "description": "Full article text."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["tech", "ai", "biz", "sport", "jobs"],
+          "description": "News category slug."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["নিশ্চিত", "আপডেট চলছে", "অনিশ্চিত"],
+          "description": "Editorial verification label."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Cover image URL or local asset path."
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["manual", "auto"],
+          "description": "Whether article was authored manually or ingested via automation."
+        },
+        "autoStatus": {
+          "type": "string",
+          "enum": ["published", "draft"],
+          "description": "Publication state."
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Attribution source name."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Original source URL."
+        },
+        "sourceHash": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique hash for deduplication."
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 80,
+          "description": "ISO timestamp when fetched or created."
+        },
+        "correctionNote": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional correction notice displayed to readers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "body",
+        "category",
+        "verificationStatus",
+        "imageUrl",
+        "origin",
+        "autoStatus",
+        "sourceName",
+        "sourceUrl",
+        "sourceHash",
+        "fetchedAt"
+      ]
+    },
+    "AutomationSetting": {
+      "title": "AutomationSetting",
+      "description": "Controls whether automated articles publish immediately or save as drafts.",
+      "type": "object",
+      "properties": {
+        "autoPublish": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["autoPublish"]
+    },
+    "StaticPages": {
+      "title": "StaticPages",
+      "description": "Editable static trust and editorial policy pages.",
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "correction": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "automation": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["about", "correction", "automation", "source"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered reader profile with subscription plan.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["Free", "Student Plus", "Pro Reader"]
+        },
+        "joined": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": ["uid", "name", "email", "plan", "joined"]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "News articles collection. Published articles are public; drafts and writes require verified admin."
+    },
+    "/settings/automation": {
+      "schema": { "$ref": "#/entities/AutomationSetting" },
+      "description": "Automation autoPublish flag."
+    },
+    "/settings/pages": {
+      "schema": { "$ref": "#/entities/StaticPages" },
+      "description": "Publicly readable editorial trust pages editable by verified admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles readable by owner or verified admin."
+    }
+  }
+}

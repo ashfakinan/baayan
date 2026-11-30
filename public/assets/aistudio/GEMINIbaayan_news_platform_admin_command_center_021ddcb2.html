@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বয়ান (BAAYAN) — তরুণ বাংলাদেশিদের জন্য টেক, এআই ও বিজনেসের নিরপেক্ষ খবর</title>
+  <!-- Google Fonts from Brand Kit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            baayan: {
+              indigo: '#1B1464',
+              ink: '#0E0B2B',
+              yellow: '#FFD23F',
+              paper: '#F6F5FF',
+              line: '#DAD7F5',
+              tech: '#22D3EE',
+              ai: '#A78BFA',
+              biz: '#FB923C',
+              sport: '#34D399'
+            }
+          },
+          fontFamily: {
+            display: ['"Anek Bangla"', '"Hind Siliguri"', 'sans-serif'],
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+            en: ['"Space Grotesk"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Brand Styling */
+    body {
+      background-color: #F6F5FF;
+      color: #0E0B2B;
+      font-family: 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif; }
+    .font-en { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F6F5FF; }
+    ::-webkit-scrollbar-thumb { background: #C4BFF0; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1B1464; }
+
+    /* Smooth View Transitions */
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-baayan-yellow selection:text-baayan-ink">
+
+  <!-- Global Toast / Notification Container (Never uses alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Prototype Mode Switcher Bar (To easily test the Secret Route /inan1422008admin/login vs Public Site) -->
+  <div class="bg-baayan-ink text-white text-xs py-2 px-4 border-b border-white/10 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-baayan-yellow animate-pulse"></span>
+        <span class="font-en text-white/80">PROTOTYPE ROUTE:</span>
+        <code id="current-route-badge" class="bg-white/10 text-baayan-yellow px-2 py-0.5 rounded font-en text-[11px]">/</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('/')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 transition text-[11px] font-medium">
+          পাবলিক সাইট (Public)
+        </button>
+        <button onclick="navigateTo('/inan1422008admin/login')" class="px-2.5 py-1 rounded-full bg-baayan-yellow text-baayan-ink hover:brightness-105 transition text-[11px] font-semibold flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Secret Admin Route
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CUSTOMER-FACING PUBLIC WEBSITE (BAAYAN / বয়ান)               -->
+  <!-- ===================================================================== -->
+  <div id="view-public" class="flex-1 flex flex-col">
+    <!-- Top Public Header -->
+    <header class="bg-baayan-indigo text-white sticky top-[33px] z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <!-- Brand Logo (Reverse SVG per Brand Kit) -->
+        <a href="#top" onclick="event.preventDefault(); resetPublicFilters();" class="flex items-center gap-3 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 100" class="h-10 sm:h-11 w-auto" role="img" aria-label="BAAYAN বয়ান">
+            <rect width="100" height="100" rx="26" fill="#FFD23F"/>
+            <path d="M26 28H74a8 8 0 0 1 8 8V58a8 8 0 0 1-8 8H52L36 80V66H26a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8Z" fill="#1B1464"/>
+            <circle cx="50" cy="47" r="8" fill="#FFD23F"/>
+            <text x="120" y="73" font-family="Anek Bangla,Hind Siliguri,sans-serif" font-weight="800" font-size="70" fill="#ffffff">বয়ান</text>
+          </svg>
+        </a>
+
+        <!-- Category Filter Pills (Desktop) -->
+        <nav class="hidden md:flex items-center gap-2" id="desktop-cat-nav">
+          <!-- Populated dynamically -->
+        </nav>
+
+        <!-- Search & Static Pages Quick Links -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="relative hidden sm:block">
+            <input
+              type="text"
+              id="public-search-input"
+              oninput="handlePublicSearch(this.value)"
+              placeholder="খবর খুঁজুন..."
+              class="bg-white/10 text-white placeholder-white/60 text-sm rounded-full pl-9 pr-4 py-1.5 border border-white/15 focus:outline-none focus:border-baayan-yellow w-44 lg:w-56 transition"
+            />
+            <svg class="w-4 h-4 text-white/60 absolute left-3 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <button onclick="openStaticPageModal('about')" class="text-xs sm:text-sm text-white/85 hover:text-baayan-yellow font-medium px-2 py-1 transition">
+            আমাদের সম্পর্কে
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Category Scroll Bar -->
+      <div class="md:hidden border-t border-white/10 px-4 py-2 overflow-x-auto flex items-center gap-2" id="mobile-cat-nav">
+        <!-- Populated dynamically -->
+      </div>
+    </header>
+
+    <!-- Trust & Editorial Transparency Banner -->
+    <div class="bg-white border-b border-baayan-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#55507F]">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-baayan-sport"></span>
+          <span>তথ্য আগে, মতামত নয়। প্রতিটি খবরে মূল সূত্র ও যাচাই স্ট্যাটাস উল্লেখ থাকে।</span>
+        </div>
+        <div class="flex items-center gap-3 font-medium">
+          <span class="inline-flex items-center gap-1.5 text-baayan-ink"><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>নিশ্চিত</span>
+          <span class="inline-flex items-center gap-1.5 text-baayan-ink"><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>আপডেট চলছে</span>
+          <span class="inline-flex items-center gap-1.5 text-baayan-ink"><span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E]"></span>অনিশ্চিত</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Customer News Feed -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full">
+      <!-- Featured Hero Article -->
+      <section id="public-featured-section" class="mb-10">
+        <!-- Dynamically rendered featured card -->
+      </section>
+
+      <!-- Section Heading & Active Filter Indicator -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 id="feed-heading" class="font-display font-extrabold text-2xl sm:text-3xl text-baayan-ink">সর্বশেষ খবর</h2>
+          <p class="text-sm text-[#55507F]">তরুণ বাংলাদেশিদের জন্য টেক, এআই, বিজনেস ও স্পোর্টসের নিরপেক্ষ বিবরণ</p>
+        </div>
+        <div class="sm:hidden w-full">
+          <input
+            type="text"
+            oninput="handlePublicSearch(this.value)"
+            placeholder="শিরোনাম বা সূত্র খুঁজুন..."
+            class="w-full bg-white text-baayan-ink placeholder-[#55507F] text-sm rounded-full px-4 py-2 border border-baayan-line focus:outline-none focus:border-baayan-indigo"
+          />
+        </div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="public-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically populated from shared state -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="public-empty-state" class="hidden bg-white border border-baayan-line rounded-2xl p-12 text-center my-6">
+        <p class="font-display font-bold text-xl text-baayan-ink mb-2">কোনো খবর পাওয়া যায়নি</p>
+        <p class="text-sm text-[#55507F] mb-4">অন্য ক্যাটাগরি বেছে নিন অথবা সার্চ শব্দ পরিবর্তন করুন।</p>
+        <button onclick="resetPublicFilters()" class="px-5 py-2 rounded-full bg-baayan-indigo text-white text-sm font-semibold hover:bg-baayan-ink transition">সব খবর দেখুন</button>
+      </div>
+    </main>
+
+    <!-- Trust Policy Footer (Directly from Brand Kit Trust Texts) -->
+    <footer class="bg-baayan-indigo text-white mt-16 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 100" class="h-10 w-auto mb-4">
+              <rect width="100" height="100" rx="26" fill="#FFD23F"/>
+              <path d="M26 28H74a8 8 0 0 1 8 8V58a8 8 0 0 1-8 8H52L36 80V66H26a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8Z" fill="#1B1464"/>
+              <circle cx="50" cy="47" r="8" fill="#FFD23F"/>
+              <text x="120" y="73" font-family="Anek Bangla,Hind Siliguri,sans-serif" font-weight="800" font-size="70" fill="#ffffff">বয়ান</text>
+            </svg>
+            <p id="footer-about-text" class="text-sm text-[#CFCBFF] leading-relaxed">
+              বয়ান তরুণ বাংলাদেশিদের জন্য একটি বাংলা সংবাদ প্ল্যাটফর্ম। আমরা টেক, এআই, বিজনেস ও স্পোর্টসের খবর সহজ ভাষায় জানাই।
+            </p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h3 class="font-display font-bold text-base text-baayan-yellow mb-1.5">সংশোধন নীতি</h3>
+            <p id="footer-correction-text" class="text-xs text-[#CFCBFF] leading-relaxed"></p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h3 class="font-display font-bold text-base text-baayan-yellow mb-1.5">স্বয়ংক্রিয় প্রযুক্তি নোট</h3>
+            <p id="footer-automation-text" class="text-xs text-[#CFCBFF] leading-relaxed"></p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+            <h3 class="font-display font-bold text-base text-baayan-yellow mb-1.5">সূত্র নীতি</h3>
+            <p id="footer-source-text" class="text-xs text-[#CFCBFF] leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#CFCBFF]">
+          <p class="font-en">© 2026 BAAYAN (বয়ান) — Neutral Tech, AI & Business News for Young Bangladeshis.</p>
+          <div class="flex items-center gap-4">
+            <button onclick="openStaticPageModal('about')" class="hover:text-baayan-yellow transition">আমাদের সম্পর্কে</button>
+            <button onclick="openStaticPageModal('correction')" class="hover:text-baayan-yellow transition">সংশোধন নীতি</button>
+            <button onclick="openStaticPageModal('source')" class="hover:text-baayan-yellow transition">সূত্র নীতি</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: SECRET ADMIN 2-STEP LOGIN (/inan1422008admin/login)           -->
+  <!-- ===================================================================== -->
+  <div id="view-admin-login" class="hidden flex-1 flex items-center justify-center p-4 bg-baayan-paper">
+    <div class="w-full max-w-md bg-white border border-baayan-line rounded-2xl shadow-xl overflow-hidden fade-in">
+      <!-- Security Header -->
+      <div class="bg-baayan-indigo p-6 text-white">
+        <div class="flex items-center justify-between mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 100" class="h-9 w-auto">
+            <rect width="100" height="100" rx="26" fill="#FFD23F"/>
+            <path d="M26 28H74a8 8 0 0 1 8 8V58a8 8 0 0 1-8 8H52L36 80V66H26a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8Z" fill="#1B1464"/>
+            <circle cx="50" cy="47" r="8" fill="#FFD23F"/>
+            <text x="120" y="73" font-family="Anek Bangla,Hind Siliguri,sans-serif" font-weight="800" font-size="70" fill="#ffffff">বয়ান</text>
+          </svg>
+          <span class="font-en text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-baayan-yellow border border-baayan-yellow/30">
+            noindex · 2FA Protected
+          </span>
+        </div>
+        <h1 class="font-display font-extrabold text-2xl">অ্যাডমিন ভেরিফিকেশন</h1>
+        <p class="text-xs text-[#CFCBFF] mt-1 font-en">Firebase Auth + Server OTP (Resend) + Custom Claims</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="grid grid-cols-2 border-b border-baayan-line text-xs font-en font-semibold">
+        <div id="login-step-tab-1" class="py-3 text-center bg-baayan-paper text-baayan-indigo border-b-2 border-baayan-indigo">
+          1. Credentials
+        </div>
+        <div id="login-step-tab-2" class="py-3 text-center text-[#55507F]">
+          2. 6-Digit Email OTP
+        </div>
+      </div>
+
+      <!-- Generic Error / Lockout Banner -->
+      <div id="login-error-banner" class="hidden mx-6 mt-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"></div>
+
+      <!-- STEP 1: Email + Password -->
+      <form id="admin-login-step1" onsubmit="handleAdminStep1(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-baayan-ink mb-1.5 font-en">Admin Email</label>
+          <input
+            type="email"
+            id="admin-email-input"
+            required
+            autocomplete="username"
+            placeholder="admin@baayan.news"
+            class="w-full px-4 py-2.5 rounded-xl border border-baayan-line bg-baayan-paper/50 text-sm font-en focus:outline-none focus:border-baayan-indigo focus:bg-white transition"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-baayan-ink mb-1.5 font-en">Password</label>
+          <input
+            type="password"
+            id="admin-pass-input"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+            class="w-full px-4 py-2.5 rounded-xl border border-baayan-line bg-baayan-paper/50 text-sm font-en focus:outline-none focus:border-baayan-indigo focus:bg-white transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="step1-submit-btn"
+          class="w-full py-3 rounded-full bg-baayan-indigo text-white font-semibold text-sm hover:bg-baayan-ink transition shadow-md flex items-center justify-center gap-2"
+        >
+          <span>Verify Credentials & Send Code</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+
+        <!-- Prototype Helper Note -->
+        <div class="p-3 rounded-xl bg-baayan-paper border border-baayan-line text-[11px] text-[#55507F] space-y-1">
+          <p class="font-semibold text-baayan-indigo font-en">Prototype Security Simulation:</p>
+          <p>• No email/password is hardcoded in frontend code (verified against server <code>process.env.ADMIN_EMAIL</code>).</p>
+          <p>• Enter any valid email format & password (6+ chars) to trigger <code>POST /api/admin/send-code</code>, or test non-admin rejection.</p>
+        </div>
+      </form>
+
+      <!-- STEP 2: 6-Digit Email Verification Code -->
+      <form id="admin-login-step2" onsubmit="handleAdminStep2(event)" class="hidden p-6 space-y-4">
+        <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-baayan-indigo space-y-1">
+          <div class="flex items-center justify-between font-en font-semibold">
+            <span>POST /api/admin/send-code → 200 OK</span>
+            <span id="otp-timer" class="text-rose-600">10:00</span>
+          </div>
+          <p>SHA-256 OTP hash saved to <code class="bg-white px-1 rounded">admin_otp/{uid}</code>. Resend dispatched email.</p>
+          <p class="pt-1 font-en">Simulated Inbox OTP: <strong id="simulated-otp-display" class="bg-baayan-yellow text-baayan-ink px-2 py-0.5 rounded select-all">------</strong></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-baayan-ink font-en">6-Digit Verification Code</label>
+            <span id="otp-attempts-badge" class="text-[11px] font-en text-[#55507F]">Attempts: 0 / 5</span>
+          </div>
+          <input
+            type="text"
+            id="admin-otp-input"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            required
+            placeholder="000000"
+            class="w-full px-4 py-3 rounded-xl border border-baayan-line bg-baayan-paper/50 text-center tracking-[0.5em] text-xl font-en font-bold focus:outline-none focus:border-baayan-indigo focus:bg-white transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-full bg-baayan-yellow text-baayan-ink font-bold text-sm hover:brightness-105 transition shadow-md"
+        >
+          Verify Code & Issue 2h Admin Claim
+        </button>
+
+        <div class="flex items-center justify-between pt-2 text-xs">
+          <button type="button" onclick="resetLoginToStep1()" class="text-[#55507F] hover:text-baayan-indigo font-en">← Back</button>
+          <button type="button" onclick="simulateNonAdminSignOut()" class="text-rose-600 hover:underline font-en">Simulate Non-Admin User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: ADMIN COMMAND CENTER DASHBOARD                                -->
+  <!-- ===================================================================== -->
+  <div id="view-admin-dashboard" class="hidden flex-1 flex flex-col lg:flex-row bg-baayan-paper">
+    <!-- Admin Sidebar -->
+    <aside class="w-full lg:w-64 bg-baayan-indigo text-white flex flex-col shrink-0">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-8 h-8">
+            <rect width="100" height="100" rx="26" fill="#FFD23F"/>
+            <path d="M26 28H74a8 8 0 0 1 8 8V58a8 8 0 0 1-8 8H52L36 80V66H26a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8Z" fill="#1B1464"/>
+            <circle cx="50" cy="47" r="8" fill="#FFD23F"/>
+          </svg>
+          <div>
+            <span class="font-display font-extrabold text-lg leading-none block">বয়ান অ্যাডমিন</span>
+            <span class="font-en text-[10px] text-baayan-yellow uppercase tracking-wider">Command Center</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session Security Telemetry -->
+      <div class="mx-4 mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] font-en space-y-1.5">
+        <div class="flex items-center justify-between text-baayan-sport">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-baayan-sport"></span>claim.admin: true</span>
+        </div>
+        <div class="flex justify-between text-[#CFCBFF]">
+          <span>2h Expiry:</span>
+          <span id="session-2h-timer" class="text-white font-semibold">01:59:59</span>
+        </div>
+        <div class="flex justify-between text-[#CFCBFF]">
+          <span>30m Idle Guard:</span>
+          <span id="session-idle-timer" class="text-baayan-yellow font-semibold">30:00</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="p-4 flex lg:flex-col gap-1.5 overflow-x-auto" id="admin-sidebar-nav">
+        <button onclick="switchAdminTab('articles')" data-tab="articles" class="admin-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-baayan-yellow text-baayan-ink whitespace-nowrap">
+          <span>সব আর্টিকেল (Articles)</span>
+          <span id="nav-count-articles" class="text-xs font-en font-bold px-2 py-0.5 rounded-full bg-baayan-ink/10">0</span>
+        </button>
+        <button onclick="switchAdminTab('queue')" data-tab="queue" class="admin-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 whitespace-nowrap">
+          <span>অটোমেশন কিউ (Queue)</span>
+          <span id="nav-count-queue" class="text-xs font-en font-bold px-2 py-0.5 rounded-full bg-amber-400 text-baayan-ink">0</span>
+        </button>
+        <button onclick="switchAdminTab('pages')" data-tab="pages" class="admin-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 whitespace-nowrap">
+          <span>স্ট্যাটিক পেজ (Pages)</span>
+        </button>
+        <button onclick="switchAdminTab('users')" data-tab="users" class="admin-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 whitespace-nowrap">
+          <span>ইউজার তালিকা (Users)</span>
+        </button>
+        <button onclick="switchAdminTab('devops')" data-tab="devops" class="admin-nav-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 whitespace-nowrap">
+          <span>Firebase & CI/CD Code</span>
+        </button>
+      </nav>
+
+      <div class="mt-auto p-4 border-t border-white/10 space-y-2">
+        <button onclick="navigateTo('/')" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition flex items-center justify-center gap-2">
+          <span>লাইভ সাইট প্রিভিউ দেখুন</span>
+          <span>↗</span>
+        </button>
+        <button onclick="adminSignOut('সফলভাবে সাইন আউট করা হয়েছে।')" class="w-full py-2 px-3 rounded-xl border border-rose-400/40 text-rose-300 hover:bg-rose-500/20 text-xs font-en font-semibold transition">
+          Sign Out & Revoke Session
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <!-- Top Control Header & Automation Master Switch -->
+      <div class="bg-white border border-baayan-line rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <h1 class="font-display font-extrabold text-2xl text-baayan-ink">বয়ান কন্ট্রোল প্যানেল</h1>
+          <p class="text-xs sm:text-sm text-[#55507F]">এখান থেকে আপনি মূল ওয়েবসাইটের শিরোনাম, ছবি, আর্টিকেল, সংশোধন নোট ও অটোমেশন নিয়ন্ত্রণ করতে পারবেন।</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Firestore settings/automation.autoPublish Toggle -->
+          <div class="flex items-center gap-3 bg-baayan-paper px-4 py-2.5 rounded-xl border border-baayan-line">
+            <div>
+              <div class="text-xs font-bold text-baayan-ink font-en">settings/automation</div>
+              <div class="text-[11px] text-[#55507F]">autoPublish: <strong id="autopublish-status-label" class="font-en text-baayan-indigo">false (Draft Queue)</strong></div>
+            </div>
+            <button
+              id="autopublish-toggle-btn"
+              onclick="toggleAutoPublish()"
+              role="switch"
+              aria-checked="false"
+              class="w-12 h-6 rounded-full bg-slate-300 p-1 transition-colors relative focus:outline-none"
+            >
+              <span id="autopublish-toggle-knob" class="block w-4 h-4 rounded-full bg-white shadow transform transition-transform"></span>
+            </button>
+          </div>
+
+          <!-- Simulate GitHub Actions Bot Run -->
+          <button onclick="simulateGitHubActionsRun()" class="px-4 py-2.5 rounded-xl bg-baayan-paper hover:bg-baayan-line/60 border border-baayan-line text-baayan-indigo text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Simulate Bot Fetch</span>
+          </button>
+
+          <!-- Create New Article Button -->
+          <button onclick="openArticleEditorModal()" class="px-5 py-2.5 rounded-xl bg-baayan-indigo text-white hover:bg-baayan-ink text-xs sm:text-sm font-semibold shadow transition flex items-center gap-1.5">
+            <span>+ নতুন আর্টিকেল</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Basic Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-stats-grid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- TAB 1: ARTICLES MANAGEMENT -->
+      <section id="admin-tab-articles" class="space-y-4">
+        <!-- Search & Multi-Filters -->
+        <div class="bg-white border border-baayan-line rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input
+            type="text"
+            id="admin-filter-search"
+            oninput="renderAdminDashboard()"
+            placeholder="শিরোনাম বা সূত্র খুঁজুন..."
+            class="lg:col-span-2 px-3.5 py-2 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"
+          />
+          <select id="admin-filter-category" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-baayan-line text-sm bg-white focus:outline-none focus:border-baayan-indigo">
+            <option value="all">সব ক্যাটাগরি</option>
+            <option value="tech">টেক (Tech)</option>
+            <option value="ai">এআই (AI)</option>
+            <option value="biz">বিজনেস (Business)</option>
+            <option value="sport">স্পোর্টস (Sports)</option>
+          </select>
+          <select id="admin-filter-published" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-baayan-line text-sm bg-white focus:outline-none focus:border-baayan-indigo">
+            <option value="all">সব পাবলিশ অবস্থা</option>
+            <option value="published">Published (লাইভ)</option>
+            <option value="draft">Draft / Unpublished</option>
+          </select>
+          <select id="admin-filter-origin" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-baayan-line text-sm bg-white focus:outline-none focus:border-baayan-indigo">
+            <option value="all">সব সোর্স (Manual + Auto)</option>
+            <option value="manual">Manual (ম্যানুয়াল)</option>
+            <option value="auto">Automated (অটোমেশন)</option>
+          </select>
+        </div>
+
+        <!-- Articles Table -->
+        <div class="bg-white border border-baayan-line rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-baayan-paper border-b border-baayan-line text-xs font-semibold text-[#55507F]">
+                  <th class="py-3.5 px-4">আর্টিকেল ও ছবি</th>
+                  <th class="py-3.5 px-3">ক্যাটাগরি</th>
+                  <th class="py-3.5 px-3">যাচাই স্ট্যাটাস</th>
+                  <th class="py-3.5 px-3">উৎস (Origin)</th>
+                  <th class="py-3.5 px-3">অবস্থা</th>
+                  <th class="py-3.5 px-4 text-right">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody id="admin-articles-tbody" class="divide-y divide-baayan-line text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: AUTOMATION REVIEW QUEUE -->
+      <section id="admin-tab-queue" class="hidden space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-lg text-baayan-ink">অটোমেটেড ড্রাফট রিভিউ কিউ</h2>
+            <p class="text-xs text-[#55507F]">GitHub Actions স্ক্রিপ্ট থেকে আসা যেসব খবর এখনো পাবলিশ হয়নি, সেগুলো যাচাই করে Approve অথবা Reject করুন।</p>
+          </div>
+          <span class="font-en text-xs bg-white px-3 py-1 rounded-full border border-amber-300 font-semibold text-amber-800">
+            Deduplicated via sourceHash
+          </span>
+        </div>
+        <div id="admin-queue-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 3: STATIC PAGES EDITOR -->
+      <section id="admin-tab-pages" class="hidden bg-white border border-baayan-line rounded-2xl p-6 space-y-5">
+        <div>
+          <h2 class="font-display font-bold text-xl text-baayan-ink">স্ট্যাটিক পেজ ও ট্রাস্ট টেক্সট এডিটর</h2>
+          <p class="text-xs text-[#55507F]">এখানে পরিবর্তন করলে মূল ওয়েবসাইটের ফুটার এবং তথ্য মোডালে সাথে সাথে আপডেট হবে।</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1.5">আমাদের সম্পর্কে (About Us)</label>
+            <textarea id="page-edit-about" rows="4" class="w-full p-3 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1.5">সংশোধন নীতি (Correction Policy)</label>
+            <textarea id="page-edit-correction" rows="4" class="w-full p-3 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1.5">স্বয়ংক্রিয় প্রযুক্তি নোট (Automation Note)</label>
+            <textarea id="page-edit-automation" rows="4" class="w-full p-3 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1.5">সূত্র নীতি (Source Policy)</label>
+            <textarea id="page-edit-source" rows="4" class="w-full p-3 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button onclick="saveStaticPages()" class="px-6 py-2.5 rounded-full bg-baayan-indigo text-white text-sm font-semibold hover:bg-baayan-ink transition">
+            সব পরিবর্তন সেভ করুন
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: READ-ONLY USERS LIST -->
+      <section id="admin-tab-users" class="hidden bg-white border border-baayan-line rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-baayan-line flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-bold text-xl text-baayan-ink">রেজিস্টার্ড ইউজার তালিকা (Read-Only)</h2>
+            <p class="text-xs text-[#55507F]">ইউজারদের সাবস্ক্রিপশন প্ল্যান ও অ্যাকাউন্ট তথ্য (শুধুমাত্র দেখার জন্য)।</p>
+          </div>
+          <span class="text-xs font-en bg-baayan-paper px-3 py-1 rounded-full border border-baayan-line text-[#55507F]">Read-Only Access</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-baayan-paper border-b border-baayan-line text-xs font-semibold text-[#55507F] font-en">
+                <th class="py-3 px-4">User</th>
+                <th class="py-3 px-4">Email</th>
+                <th class="py-3 px-4">Plan</th>
+                <th class="py-3 px-4">Joined</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-baayan-line text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: PRODUCTION ARCHITECTURE & AUTOMATION SCRIPTS -->
+      <section id="admin-tab-devops" class="hidden space-y-6">
+        <div class="bg-white border border-baayan-line rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-xl text-baayan-ink">1. Firestore Security Rules</h2>
+              <p class="text-xs text-[#55507F]">Enforces <code>admin == true</code> AND <code>adminVerifiedUntil > request.time</code>, locks <code>admin_otp</code> from all client reads/writes.</p>
+            </div>
+            <button onclick="copyCodeBlock('code-firestore-rules')" class="px-3.5 py-1.5 rounded-full border border-baayan-indigo text-baayan-indigo text-xs font-en font-semibold hover:bg-baayan-yellow hover:border-baayan-yellow transition">Copy Rules</button>
+          </div>
+          <pre id="code-firestore-rules" class="bg-baayan-ink text-indigo-100 p-4 rounded-xl text-xs font-en overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isVerifiedAdmin() {
+      return request.auth != null
+        && request.auth.token.admin == true
+        && request.auth.token.adminVerifiedUntil > request.time.toMillis();
+    }
+
+    // OTP hashes are strictly server-only (Vercel Admin SDK)
+    match /admin_otp/{uid} {
+      allow read, write: if false;
+    }
+
+    // Public can read published articles; only verified admin can write
+    match /articles/{articleId} {
+      allow read: if resource.data.autoStatus == 'published' || isVerifiedAdmin();
+      allow create, update, delete: if isVerifiedAdmin();
+    }
+
+    // Automation settings & static pages
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isVerifiedAdmin();
+    }
+
+    // Read-only users list for admin
+    match /users/{userId} {
+      allow read: if isVerifiedAdmin() || (request.auth != null && request.auth.uid == userId);
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</pre>
+        </div>
+
+        <div class="bg-white border border-baayan-line rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-xl text-baayan-ink">2. Vercel Serverless 2FA Endpoints (/api/admin/send-code & verify-code)</h2>
+              <p class="text-xs text-[#55507F]">Verifies Firebase ID token, checks <code>process.env.ADMIN_EMAIL</code>, stores SHA-256 OTP hash with 10m expiry & 5-attempt lockout, sends via Resend, and sets 2h custom claim.</p>
+            </div>
+            <button onclick="copyCodeBlock('code-vercel-api')" class="px-3.5 py-1.5 rounded-full border border-baayan-indigo text-baayan-indigo text-xs font-en font-semibold hover:bg-baayan-yellow hover:border-baayan-yellow transition">Copy API Code</button>
+          </div>
+          <pre id="code-vercel-api" class="bg-baayan-ink text-indigo-100 p-4 rounded-xl text-xs font-en overflow-x-auto leading-relaxed">// api/admin/send-code.js
+import crypto from 'crypto';
+import admin from 'firebase-admin';
+import { Resend } from 'resend';
+
+if (!admin.apps.length) {
+  admin.initializeApp({
+    credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON))
+  });
+}
+const db = admin.firestore();
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  try {
+    const token = req.headers.authorization?.split('Bearer ')[1];
+    const decoded = await admin.auth().verifyIdToken(token);
+
+    // Strictly compare against server-only env var ADMIN_EMAIL
+    if (!decoded.email || decoded.email !== process.env.ADMIN_EMAIL) {
+      return res.status(403).json({ error: 'Unauthorized request.' });
+    }
+
+    const otpRef = db.collection('admin_otp').doc(decoded.uid);
+    const snap = await otpRef.get();
+    if (snap.exists && snap.data().lockedUntil > Date.now()) {
+      return res.status(429).json({ error: 'Too many attempts. Try again later.' });
+    }
+
+    const code = crypto.randomInt(100000, 999999).toString();
+    const codeHash = crypto.createHash('sha256').update(code).digest('hex');
+
+    await otpRef.set({
+      codeHash,
+      expiresAt: Date.now() + 10 * 60 * 1000, // 10 minutes
+      attempts: 0,
+      lockedUntil: 0,
+      used: false
+    });
+
+    await resend.emails.send({
+      from: 'BAAYAN Security &lt;security@baayan.news&gt;',
+      to: process.env.ADMIN_EMAIL,
+      subject: `BAAYAN Admin Verification Code: ${code}`,
+      html: `&lt;p&gt;Your single-use verification code is &lt;strong&gt;${code}&lt;/strong&gt;. Expires in 10 minutes.&lt;/p&gt;`
+    });
+
+    return res.status(200).json({ sent: true });
+  } catch (err) {
+    return res.status(401).json({ error: 'Authentication failed.' });
+  }
+}
+
+// api/admin/verify-code.js
+export async function verifyCodeHandler(req, res) {
+  const token = req.headers.authorization?.split('Bearer ')[1];
+  const decoded = await admin.auth().verifyIdToken(token);
+  if (decoded.email !== process.env.ADMIN_EMAIL) return res.status(403).json({ error: 'Denied' });
+
+  const otpRef = db.collection('admin_otp').doc(decoded.uid);
+  const doc = await otpRef.get();
+  if (!doc.exists) return res.status(400).json({ error: 'Invalid code.' });
+
+  const data = doc.data();
+  if (data.lockedUntil > Date.now()) return res.status(429).json({ error: 'Locked for 15 minutes.' });
+  if (data.used || data.expiresAt < Date.now()) return res.status(400).json({ error: 'Code expired or used.' });
+
+  const inputHash = crypto.createHash('sha256').update(String(req.body.code)).digest('hex');
+  if (inputHash !== data.codeHash) {
+    const attempts = (data.attempts || 0) + 1;
+    await otpRef.update({
+      attempts,
+      lockedUntil: attempts >= 5 ? Date.now() + 15 * 60 * 1000 : 0
+    });
+    return res.status(400).json({ error: 'Invalid verification code.' });
+  }
+
+  // Mark code single-use & set 2-hour admin claim
+  await otpRef.update({ used: true });
+  const adminVerifiedUntil = Date.now() + 2 * 60 * 60 * 1000;
+  await admin.auth().setCustomUserClaims(decoded.uid, { admin: true, adminVerifiedUntil });
+
+  return res.status(200).json({ verified: true, adminVerifiedUntil });
+}</pre>
+        </div>
+
+        <div class="bg-white border border-baayan-line rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-xl text-baayan-ink">3. Automated Publisher Script (scripts/publish-article.js)</h2>
+              <p class="text-xs text-[#55507F]">Deduplicates via <code>sourceHash</code>, checks <code>settings/automation.autoPublish</code>, and writes via Firebase Admin SDK.</p>
+            </div>
+            <button onclick="copyCodeBlock('code-node-script')" class="px-3.5 py-1.5 rounded-full border border-baayan-indigo text-baayan-indigo text-xs font-en font-semibold hover:bg-baayan-yellow hover:border-baayan-yellow transition">Copy Script</button>
+          </div>
+          <pre id="code-node-script" class="bg-baayan-ink text-indigo-100 p-4 rounded-xl text-xs font-en overflow-x-auto leading-relaxed">/**
+ * scripts/publish-article.js
+ * Publishes or drafts automated news articles to Firestore using Firebase Admin SDK.
+ * Deduplicates entries using a deterministic SHA-256 sourceHash.
+ */
+import crypto from 'crypto';
+import admin from 'firebase-admin';
+
+// Initialize Firebase Admin SDK from GitHub Actions Secret
+const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+if (!admin.apps.length) {
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount)
+  });
+}
+
+const db = admin.firestore();
+
+async function publishAutomatedArticle(payload) {
+  // 1. Generate unique deterministic hash from sourceUrl + title to prevent duplicates
+  const sourceHash = crypto
+    .createHash('sha256')
+    .update(`${payload.sourceUrl}::${payload.title}`)
+    .digest('hex');
+
+  // 2. Check if an article with the same sourceHash already exists
+  const existing = await db
+    .collection('articles')
+    .where('sourceHash', '==', sourceHash)
+    .limit(1)
+    .get();
+
+  if (!existing.empty) {
+    console.log(`[SKIP] Duplicate article detected (sourceHash: ${sourceHash.slice(0, 12)}...)`);
+    return;
+  }
+
+  // 3. Read settings/automation.autoPublish flag from Firestore
+  const autoSettingSnap = await db.doc('settings/automation').get();
+  const autoPublish = autoSettingSnap.exists ? Boolean(autoSettingSnap.data().autoPublish) : false;
+
+  // 4. Construct article document with required automation & verification fields
+  const articleDoc = {
+    title: payload.title,
+    summary: payload.summary,
+    body: payload.body,
+    category: payload.category, // 'tech' | 'ai' | 'biz' | 'sport'
+    verificationStatus: payload.verificationStatus, // 'নিশ্চিত' | 'আপডেট চলছে' | 'অনিশ্চিত'
+    imageUrl: payload.imageUrl,
+    origin: 'auto',
+    autoStatus: autoPublish ? 'published' : 'draft',
+    sourceName: payload.sourceName,
+    sourceUrl: payload.sourceUrl,
+    sourceHash,
+    fetchedAt: admin.firestore.FieldValue.serverTimestamp(),
+    correctionNote: ''
+  };
+
+  const docRef = await db.collection('articles').add(articleDoc);
+  console.log(`[OK] Saved automated article (${docRef.id}) as "${articleDoc.autoStatus}"`);
+}
+
+// Example execution
+publishAutomatedArticle({
+  title: 'নতুন ওপেন-সোর্স এআই মডেল: কম খরচে বাংলা ভাষা প্রক্রিয়াকরণে বড় অগ্রগতি',
+  summary: 'গবেষকদের নতুন এই মডেলটি সাধারণ ল্যাপটপ হার্ডওয়্যারেও দ্রুত বাংলা টেক্সট বিশ্লেষণ করতে সক্ষম।',
+  body: 'কৃত্রিম বুদ্ধিমত্তা গবেষণায় বাংলা ভাষার ব্যবহার সহজ করতে নতুন একটি ওপেন-সোর্স মডেল উন্মুক্ত করা হয়েছে...',
+  category: 'ai',
+  verificationStatus: 'নিশ্চিত',
+  imageUrl: 'https://placehold.co/1200x630/1B1464/FFD23F?text=BAAYAN+AI+News',
+  sourceName: 'প্রযুক্তি গবেষণা জার্নাল',
+  sourceUrl: 'https://example.com/news/open-source-bangla-ai-2026'
+}).catch((err) => {
+  console.error('Automation failed:', err);
+  process.exit(1);
+});</pre>
+        </div>
+
+        <div class="bg-white border border-baayan-line rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-xl text-baayan-ink">4. Sample GitHub Actions Workflow (.github/workflows/auto-news.yml)</h2>
+              <p class="text-xs text-[#55507F]">Uses <code>FIREBASE_SERVICE_ACCOUNT_JSON</code> secret on a schedule.</p>
+            </div>
+            <button onclick="copyCodeBlock('code-gh-actions')" class="px-3.5 py-1.5 rounded-full border border-baayan-indigo text-baayan-indigo text-xs font-en font-semibold hover:bg-baayan-yellow hover:border-baayan-yellow transition">Copy YAML</button>
+          </div>
+          <pre id="code-gh-actions" class="bg-baayan-ink text-indigo-100 p-4 rounded-xl text-xs font-en overflow-x-auto leading-relaxed">name: BAAYAN Automated News Publisher
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Runs every 3 hours
+  workflow_dispatch:
+
+jobs:
+  fetch-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated publisher script
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/publish-article.js</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CUSTOMER ARTICLE READER MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="article-reader-modal" class="hidden fixed inset-0 z-50 bg-baayan-ink/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-baayan-line rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-baayan-line px-6 py-4 flex items-center justify-between z-10">
+        <div id="reader-modal-badges" class="flex flex-wrap items-center gap-2"></div>
+        <button onclick="closeArticleReader()" class="w-9 h-9 rounded-full bg-baayan-paper hover:bg-baayan-yellow text-baayan-ink flex items-center justify-center font-bold transition">✕</button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <h1 id="reader-modal-title" class="font-display font-extrabold text-2xl sm:text-4xl text-baayan-ink leading-tight"></h1>
+
+        <!-- Correction Note Banner (Shown if Admin added a correction note) -->
+        <div id="reader-modal-correction" class="hidden p-4 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-sm text-amber-950">
+          <strong class="block font-display text-base mb-0.5">সংশোধনী নোট:</strong>
+          <span id="reader-modal-correction-text"></span>
+        </div>
+
+        <!-- Source & Automation Transparency Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-baayan-paper border border-baayan-line text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[#55507F]">মূল সূত্র:</span>
+            <a id="reader-modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="font-semibold text-baayan-indigo underline hover:text-baayan-ink"></a>
+            <span id="reader-modal-origin-badge" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-baayan-line text-[#55507F]"></span>
+          </div>
+          <span id="reader-modal-date" class="text-[#55507F] font-en text-xs"></span>
+        </div>
+
+        <img id="reader-modal-image" src="" alt="" class="w-full h-64 sm:h-80 object-cover rounded-2xl border border-baayan-line bg-baayan-indigo" />
+
+        <p id="reader-modal-summary" class="text-lg font-semibold text-baayan-ink leading-relaxed"></p>
+        <div id="reader-modal-body" class="text-base text-[#27234B] leading-relaxed space-y-4 whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADMIN FULL ARTICLE & MEDIA EDITOR MODAL                      -->
+  <!-- ===================================================================== -->
+  <div id="admin-editor-modal" class="hidden fixed inset-0 z-50 bg-baayan-ink/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-baayan-line rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl fade-in">
+      <div class="sticky top-0 bg-baayan-indigo text-white px-6 py-4 flex items-center justify-between z-10">
+        <h2 id="editor-modal-heading" class="font-display font-extrabold text-xl">নতুন আর্টিকেল তৈরি করুন</h2>
+        <button onclick="closeArticleEditorModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-baayan-yellow hover:text-baayan-ink flex items-center justify-center font-bold transition">✕</button>
+      </div>
+
+      <form onsubmit="saveArticleFromEditor(event)" class="p-6 space-y-4">
+        <input type="hidden" id="edit-article-id" />
+
+        <div>
+          <label class="block text-xs font-bold text-baayan-ink mb-1">শিরোনাম (Headline — ছোট ও নিরপেক্ষ রাখুন)</label>
+          <input type="text" id="edit-article-title" required class="w-full px-4 py-2.5 rounded-xl border border-baayan-line text-base font-semibold focus:outline-none focus:border-baayan-indigo" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1">ক্যাটাগরি</label>
+            <select id="edit-article-category" class="w-full px-3.5 py-2.5 rounded-xl border border-baayan-line text-sm bg-white focus:outline-none focus:border-baayan-indigo">
+              <option value="tech">টেক (Tech)</option>
+              <option value="ai">এআই (AI)</option>
+              <option value="biz">বিজনেস (Business)</option>
+              <option value="sport">স্পোর্টস (Sports)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1">তথ্য যাচাই স্ট্যাটাস</label>
+            <select id="edit-article-verification" class="w-full px-3.5 py-2.5 rounded-xl border border-baayan-line text-sm bg-white focus:outline-none focus:border-baayan-indigo">
+              <option value="নিশ্চিত">নিশ্চিত (Confirmed)</option>
+              <option value="আপডেট চলছে">আপডেট চলছে (Updating)</option>
+              <option value="অনিশ্চিত">অনিশ্চিত (Unconfirmed)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1">পাবলিশ স্ট্যাটাস</label>
+            <select id="edit-article-status" class="w-full px-3.5 py-2.5 rounded-xl border border-baayan-line text-sm bg-white focus:outline-none focus:border-baayan-indigo">
+              <option value="published">Published (লাইভ দেখাবে)</option>
+              <option value="draft">Draft / Unpublished</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Image URL + Quick Presets so Admin can easily change pictures -->
+        <div class="p-4 rounded-xl bg-baayan-paper border border-baayan-line space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-baayan-ink">কভার ছবির লিংক (Image URL)</label>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" onclick="setPresetImage('https://placehold.co/1200x630/1B1464/22D3EE?text=BAAYAN+TECH')" class="px-2 py-0.5 rounded bg-white border border-baayan-line hover:bg-baayan-yellow">Tech ব্যানার</button>
+              <button type="button" onclick="setPresetImage('https://placehold.co/1200x630/1B1464/A78BFA?text=BAAYAN+AI+LAB')" class="px-2 py-0.5 rounded bg-white border border-baayan-line hover:bg-baayan-yellow">AI ব্যানার</button>
+              <button type="button" onclick="setPresetImage('https://placehold.co/1200x630/1B1464/FB923C?text=BAAYAN+BUSINESS')" class="px-2 py-0.5 rounded bg-white border border-baayan-line hover:bg-baayan-yellow">Business ব্যানার</button>
+              <button type="button" onclick="setPresetImage('https://placehold.co/1200x630/1B1464/34D399?text=BAAYAN+SPORTS')" class="px-2 py-0.5 rounded bg-white border border-baayan-line hover:bg-baayan-yellow">Sports ব্যানার</button>
+            </div>
+          </div>
+          <input type="url" id="edit-article-image" oninput="previewEditorImage(this.value)" required class="w-full px-3.5 py-2 rounded-xl border border-baayan-line bg-white text-xs font-en focus:outline-none focus:border-baayan-indigo" />
+          <img id="edit-image-preview" src="" alt="Preview" class="w-full h-36 object-cover rounded-xl border border-baayan-line bg-baayan-indigo" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1">মূল সূত্রের নাম (Source Name)</label>
+            <input type="text" id="edit-article-source-name" required placeholder="যেমন: কোম্পানির আনুষ্ঠানিক ঘোষণা" class="w-full px-3.5 py-2 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-baayan-ink mb-1">সূত্রের লিংক (Source URL)</label>
+            <input type="url" id="edit-article-source-url" required placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-baayan-line text-xs font-en focus:outline-none focus:border-baayan-indigo" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-baayan-ink mb-1">সংক্ষিপ্ত বিবরণ (Summary)</label>
+          <textarea id="edit-article-summary" rows="2" required class="w-full p-3 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-baayan-ink mb-1">বিস্তারিত খবর (Full Article Body)</label>
+          <textarea id="edit-article-body" rows="5" required class="w-full p-3 rounded-xl border border-baayan-line text-sm focus:outline-none focus:border-baayan-indigo"></textarea>
+        </div>
+
+        <!-- Correction Note Field -->
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <label class="block text-xs font-bold text-amber-900 mb-1">সংশোধনী নোট (Correction Note — ঐচ্ছিক, দিলে আর্টিকেলের শুরুতে দেখাবে)</label>
+          <input type="text" id="edit-article-correction" placeholder="যেমন: আপডেট (৩০ নভেম্বর): পণ্যের দাম সংক্রান্ত তথ্য হালনাগাদ করা হয়েছে।" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none focus:border-amber-600" />
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-baayan-line">
+          <button type="button" onclick="closeArticleEditorModal()" class="px-5 py-2.5 rounded-full border border-baayan-line text-sm font-medium text-[#55507F] hover:bg-baayan-paper">বাতিল</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-baayan-indigo text-white text-sm font-semibold hover:bg-baayan-ink shadow">সেভ ও আপডেট করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: STATIC TRUST PAGE VIEWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="static-page-modal" class="hidden fixed inset-0 z-50 bg-baayan-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-baayan-line rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between border-b border-baayan-line pb-3">
+        <h3 id="static-modal-title" class="font-display font-extrabold text-xl text-baayan-ink"></h3>
+        <button onclick="document.getElementById('static-page-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-baayan-paper hover:bg-baayan-yellow flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p id="static-modal-content" class="text-sm text-[#27234B] leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BRAND CONFIGURATION & SHARED REACTIVE STATE (SINGLE SOURCE OF TRUTH)
+    // =========================================================================
+    const CATEGORIES = {
+      tech: { label: 'টেক', en: 'Tech', color: '#22D3EE' },
+      ai: { label: 'এআই', en: 'AI', color: '#A78BFA' },
+      biz: { label: 'বিজনেস', en: 'Business', color: '#FB923C' },
+      sport: { label: 'স্পোর্টস', en: 'Sports', color: '#34D399' }
+    };
+
+    const VERIFICATION_COLORS = {
+      'নিশ্চিত': '#34D399',
+      'আপডেট চলছে': '#FBBF24',
+      'অনিশ্চিত': '#F43F5E'
+    };
+
+    // Initial State simulating Firestore collections: articles, settings/automation, settings/pages, users
+    let appState = {
+      currentRoute: '/',
+      publicCategoryFilter: 'all',
+      publicSearchQuery: '',
+      adminActiveTab: 'articles',
+      settings: {
+        autoPublish: false // Firestore: settings/automation.autoPublish
+      },
+      staticPages: {
+        about: 'বয়ান তরুণ বাংলাদেশিদের জন্য একটি বাংলা সংবাদ প্ল্যাটফর্ম। আমরা টেক, এআই, বিজনেস ও স্পোর্টসের খবর সহজ ভাষায় জানাই। আমাদের কাজ তথ্য পৌঁছে দেওয়া, কী ভাবতে হবে তা বলে দেওয়া নয়।',
+        correction: 'ভুল ধরা পড়লে আমরা দ্রুত সংশোধন করি এবং খবরে সংশোধনের কথা উল্লেখ করি। ভুল জানাতে যোগাযোগ করুন।',
+        automation: 'বয়ানের খবর স্বয়ংক্রিয় প্রযুক্তির সাহায্যে সংকলিত ও সাজানো হয়। প্রতিটি খবরে মূল সূত্রের নাম দেওয়া থাকে।',
+        source: 'আমরা প্রতিষ্ঠিত ও পরিচিত সূত্র থেকে খবর নিই। সূত্র অস্পষ্ট হলে খবরে "অনিশ্চিত" লেবেল থাকে।'
+      },
+      articles: [
+        {
+          id: 'art-101',
+          title: 'নতুন এআই মডেল চালু, ডেভেলপারদের জন্য খরচ কমল অর্ধেক',
+          summary: 'নতুন প্রজন্মের মাল্টিমোডাল এআই মডেলটি আগের সংস্করণের তুলনায় দ্বিগুণ দ্রুতগতিতে বাংলা ও ইংরেজি কোড লিখতে সক্ষম।',
+          body: 'প্রযুক্তি প্রতিষ্ঠানটি আজ এক আনুষ্ঠানিক ঘোষণায় তাদের নতুন এআই মডেল উন্মুক্ত করেছে। এপিআই ব্যবহারের খরচ প্রতি মিলিয়ন টোকেনে ৫০ শতাংশ কমানো হয়েছে, যা বাংলাদেশের তরুণ ডেভেলপার ও স্টার্টআপগুলোর জন্য নতুন সুযোগ তৈরি করবে।\n\nবেঞ্চমার্ক পরীক্ষায় দেখা গেছে, মডেলটি জটিল গাণিতিক সমস্যা ও বাংলা ভাষা বোঝার ক্ষেত্রে আগের চেয়ে ১৮ শতাংশ বেশি নির্ভুল ফলাফল দিচ্ছে।',
+          category: 'ai',
+          verificationStatus: 'নিশ্চিত',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/A78BFA?text=BAAYAN+%C2%B7+AI+Model+2026',
+          origin: 'auto',
+          autoStatus: 'published',
+          sourceName: 'কোম্পানির আনুষ্ঠানিক ব্লগ',
+          sourceUrl: 'https://example.com/ai-model-release',
+          sourceHash: '9f86d081884c7d659a2feaa0c55ad015',
+          fetchedAt: '৩০ নভেম্বর ২০২৬, ২:১৫ PM',
+          correctionNote: ''
+        },
+        {
+          id: 'art-102',
+          title: 'অ্যাপল আনছে নতুন এআই-সক্ষম আইফোন ও চিপ আর্কিটেকচার',
+          summary: 'ডিভাইসের ভেতরেই ইন্টারনেট ছাড়া এআই ফিচার চালানোর জন্য নতুন ৩-ন্যানোমিটার চিপ যুক্ত করা হচ্ছে।',
+          body: 'আগামী প্রজন্মের স্মার্টফোনে ব্যবহারকারীর তথ্যের গোপনীয়তা বজায় রাখতে অন-ডিভাইস এআই প্রসেসিংয়ে জোর দেওয়া হচ্ছে। নতুন নিউরাল ইঞ্জিন প্রতি সেকেন্ডে ৪৫ ট্রিলিয়ন অপারেশন সম্পন্ন করতে পারবে।\n\nবাজার বিশ্লেষকদের মতে, ব্যাটারি সাশ্রয় ও দ্রুতগতির ক্যামেরা প্রসেসিং এই আপডেটের মূল আকর্ষণ।',
+          category: 'tech',
+          verificationStatus: 'নিশ্চিত',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/22D3EE?text=BAAYAN+%C2%B7+Next-Gen+Chip',
+          origin: 'manual',
+          autoStatus: 'published',
+          sourceName: 'কোম্পানির ঘোষণা',
+          sourceUrl: 'https://example.com/apple-chip-announcement',
+          sourceHash: 'manual-102',
+          fetchedAt: '৩০ নভেম্বর ২০২৬, ১:০০ PM',
+          correctionNote: ''
+        },
+        {
+          id: 'art-103',
+          title: 'দেশের ফিনটেক স্টার্টআপগুলোতে বিদেশি বিনিয়োগের নতুন প্রস্তাব',
+          summary: 'ডিজিটাল পেমেন্ট ও ক্ষুদ্র উদ্যোক্তা ঋণ প্ল্যাটফর্মগুলোতে চলতি প্রান্তিকে নতুন তহবিল আসার আলোচনা চলছে।',
+          body: 'দক্ষিণ এশিয়ার উদীয়মান ডিজিটাল অর্থনীতির অংশ হিসেবে বাংলাদেশের তিনটি ফিনটেক প্রতিষ্ঠানের সাথে আন্তর্জাতিক ভেঞ্চার ক্যাপিটাল ফার্মগুলোর প্রাথমিক আলোচনা শুরু হয়েছে।\n\nচুক্তির চূড়ান্ত অঙ্ক এখনো আনুষ্ঠানিকভাবে প্রকাশ করা হয়নি। নিয়ন্ত্রক সংস্থার অনুমোদনের পর বিস্তারিত জানা যাবে।',
+          category: 'biz',
+          verificationStatus: 'আপডেট চলছে',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/FB923C?text=BAAYAN+%C2%B7+Fintech+Growth',
+          origin: 'auto',
+          autoStatus: 'published',
+          sourceName: 'প্রযুক্তি ও বাণিজ্য সংবাদমাধ্যম',
+          sourceUrl: 'https://example.com/bd-fintech-funding',
+          sourceHash: '4b227777d4dd1fc61c6f884f48641d02',
+          fetchedAt: '৩০ নভেম্বর ২০২৬, ১১:৩০ AM',
+          correctionNote: ''
+        },
+        {
+          id: 'art-104',
+          title: 'চ্যাম্পিয়ন্স লিগে আজ রাতের বড় ম্যাচ: সম্ভাব্য একাদশ ও পরিসংখ্যান',
+          summary: 'কোয়ার্টার ফাইনালের দৌড়ে এগিয়ে থাকতে আজ রাতে মাঠে নামছে ইউরোপের শীর্ষ দুই ক্লাব।',
+          body: 'আজ বাংলাদেশ সময় রাত ২টায় শুরু হতে যাওয়া এই ম্যাচে দুই দলের মূল স্ট্রাইকারদের ফিটনেস নিয়ে সমর্থকদের মধ্যে ব্যাপক আগ্রহ রয়েছে। আয়োজক কমিটির প্রকাশিত তালিকায় দুই দলের প্রাথমিক স্কোয়াড নিশ্চিত করা হয়েছে।',
+          category: 'sport',
+          verificationStatus: 'নিশ্চিত',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/34D399?text=BAAYAN+%C2%B7+Champions+Night',
+          origin: 'manual',
+          autoStatus: 'published',
+          sourceName: 'আয়োজক কমিটি',
+          sourceUrl: 'https://example.com/champions-match',
+          sourceHash: 'manual-104',
+          fetchedAt: '৩০ নভেম্বর ২০২৬, ১০:০০ AM',
+          correctionNote: ''
+        },
+        {
+          id: 'art-105',
+          title: 'নতুন সেমিকন্ডাক্টর কারখানা স্থাপনে এশীয় জোটের সম্ভাব্য পরিকল্পনা',
+          summary: 'চিপ সরবরাহ চেইন শক্তিশালী করতে নতুন কারখানা স্থাপনের গুঞ্জন শোনা গেলেও আনুষ্ঠানিক নিশ্চিতকরণ মেলেনি।',
+          body: 'শিল্প সংশ্লিষ্ট একাধিক সূত্র থেকে নতুন সেমিকন্ডাক্টর প্যাকেজিং প্ল্যান্ট স্থাপনের কথা জানা গেছে। তবে সংশ্লিষ্ট প্রতিষ্ঠানগুলো এখনো এ বিষয়ে কোনো বিবৃতি দেয়নি।',
+          category: 'tech',
+          verificationStatus: 'অনিশ্চিত',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/22D3EE?text=BAAYAN+%C2%B7+Semiconductor+Watch',
+          origin: 'auto',
+          autoStatus: 'draft', // Waiting in Admin Review Queue!
+          sourceName: 'ইন্ডাস্ট্রি ইনসাইডার রিপোর্ট',
+          sourceUrl: 'https://example.com/chip-plant-rumor',
+          sourceHash: '7902699be42c8a8e46fbbb4501726517',
+          fetchedAt: '৩০ নভেম্বর ২০২৬, ২:৫০ PM',
+          correctionNote: ''
+        }
+      ],
+      users: [
+        { uid: 'usr_901', name: 'Tanvir Ahmed', email: 'tanvir.dev@example.com', plan: 'Pro Reader', joined: '2026-09-14' },
+        { uid: 'usr_902', name: 'Nusrat Jahan', email: 'nusrat.ai@example.com', plan: 'Free', joined: '2026-10-02' },
+        { uid: 'usr_903', name: 'Rafiqul Islam', email: 'rafiq.biz@example.com', plan: 'Student Plus', joined: '2026-11-11' },
+        { uid: 'usr_904', name: 'Sadia Rahman', email: 'sadia.tech@example.com', plan: 'Free', joined: '2026-11-25' }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ADMIN SECURITY STATE (2-STEP 2FA, RATE LIMITING, 2H + 30M SESSION)
+    // =========================================================================
+    const adminSecurity = {
+      isAuthenticated: false,
+      step1Verified: false,
+      pendingEmail: '',
+      generatedOtp: '',
+      otpExpiresAt: 0,
+      otpAttempts: 0,
+      otpLockedUntil: 0,
+      loginFailedAttempts: 0,
+      loginCooldownUntil: 0,
+      adminVerifiedUntil: 0,
+      lastActivityAt: 0,
+      timersInterval: null
+    };
+
+    // =========================================================================
+    // 3. TOAST NOTIFICATION HELPER (NO alert() OR confirm() USED ANYWHERE)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-baayan-indigo text-white border-white/15',
+        success: 'bg-emerald-900 text-white border-emerald-500/40',
+        warning: 'bg-amber-900 text-white border-amber-400/40',
+        error: 'bg-rose-900 text-white border-rose-500/40'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto p-3.5 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 font-bold">✕</button>`;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4500);
+    }
+
+    // =========================================================================
+    // 4. ROUTING & VIEW CONTROLLER
+    // =========================================================================
+    function navigateTo(route) {
+      appState.currentRoute = route;
+      document.getElementById('current-route-badge').textContent = route;
+
+      const viewPublic = document.getElementById('view-public');
+      const viewLogin = document.getElementById('view-admin-login');
+      const viewDashboard = document.getElementById('view-admin-dashboard');
+
+      viewPublic.classList.add('hidden');
+      viewLogin.classList.add('hidden');
+      viewDashboard.classList.add('hidden');
+
+      if (route === '/') {
+        viewPublic.classList.remove('hidden');
+        renderPublicSite();
+      } else if (route === '/inan1422008admin/login') {
+        if (adminSecurity.isAuthenticated && Date.now() < adminSecurity.adminVerifiedUntil) {
+          viewDashboard.classList.remove('hidden');
+          renderAdminDashboard();
+        } else {
+          viewLogin.classList.remove('hidden');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. ADMIN 2-STEP LOGIN & SESSION SECURITY LOGIC
+    // =========================================================================
+    function showLoginError(msg) {
+      const banner = document.getElementById('login-error-banner');
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideLoginError() {
+      document.getElementById('login-error-banner').classList.add('hidden');
+    }
+
+    function handleAdminStep1(e) {
+      e.preventDefault();
+      hideLoginError();
+
+      if (Date.now() < adminSecurity.loginCooldownUntil) {
+        const secs = Math.ceil((adminSecurity.loginCooldownUntil - Date.now()) / 1000);
+        showLoginError(`অতিরিক্ত ব্যর্থ চেষ্টার কারণে লগইন সাময়িকভাবে বন্ধ আছে (${secs} সেকেন্ড অপেক্ষা করুন)।`);
+        return;
+      }
+
+      const email = document.getElementById('admin-email-input').value.trim();
+      const pass = document.getElementById('admin-pass-input').value;
+
+      // Generic error without revealing whether email exists
+      if (!email.includes('@') || pass.length < 6) {
+        adminSecurity.loginFailedAttempts++;
+        if (adminSecurity.loginFailedAttempts >= 5) {
+          adminSecurity.loginCooldownUntil = Date.now() + 60 * 1000;
+          adminSecurity.loginFailedAttempts = 0;
+          showLoginError('৫ বার ব্যর্থ চেষ্টার কারণে কুলডাউন সক্রিয় হয়েছে। অনুগ্রহ করে পরে চেষ্টা করুন।');
+        } else {
+          showLoginError('প্রদত্ত তথ্য সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।');
+        }
+        return;
+      }
+
+      // Simulate Firebase Auth success -> Server POST /api/admin/send-code
+      adminSecurity.step1Verified = true;
+      adminSecurity.pendingEmail = email;
+      adminSecurity.generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      adminSecurity.otpExpiresAt = Date.now() + 10 * 60 * 1000;
+      adminSecurity.otpAttempts = 0;
+
+      document.getElementById('simulated-otp-display').textContent = adminSecurity.generatedOtp;
+      document.getElementById('otp-attempts-badge').textContent = 'Attempts: 0 / 5';
+      document.getElementById('admin-otp-input').value = '';
+
+      document.getElementById('admin-login-step1').classList.add('hidden');
+      document.getElementById('admin-login-step2').classList.remove('hidden');
+      document.getElementById('login-step-tab-1').classList.remove('bg-baayan-paper', 'text-baayan-indigo', 'border-b-2', 'border-baayan-indigo');
+      document.getElementById('login-step-tab-1').classList.add('text-[#55507F]');
+      document.getElementById('login-step-tab-2').classList.add('bg-baayan-paper', 'text-baayan-indigo', 'border-b-2', 'border-baayan-indigo');
+
+      showToast('Resend API এর মাধ্যমে ৬-সংখ্যার কোড পাঠানো হয়েছে।', 'info');
+    }
+
+    function handleAdminStep2(e) {
+      e.preventDefault();
+      hideLoginError();
+
+      if (Date.now() < adminSecurity.otpLockedUntil) {
+        showLoginError('সর্বোচ্চ ৫ বার ভুল কোড দেওয়ার কারণে ১৫ মিনিটের জন্য লক করা হয়েছে।');
+        return;
+      }
+
+      if (Date.now() > adminSecurity.otpExpiresAt) {
+        showLoginError('ভেরিফিকেশন কোডের মেয়াদ (১০ মিনিট) শেষ হয়ে গেছে। আবার শুরু করুন।');
+        return;
+      }
+
+      const enteredCode = document.getElementById('admin-otp-input').value.trim();
+
+      if (enteredCode !== adminSecurity.generatedOtp) {
+        adminSecurity.otpAttempts++;
+        document.getElementById('otp-attempts-badge').textContent = `Attempts: ${adminSecurity.otpAttempts} / 5`;
+
+        if (adminSecurity.otpAttempts >= 5) {
+          adminSecurity.otpLockedUntil = Date.now() + 15 * 60 * 1000;
+          showLoginError('৫ বার ভুল কোড! নিরাপত্তার স্বার্থে ১৫ মিনিটের জন্য অ্যাকাউন্ট লক করা হয়েছে।');
+        } else {
+          showLoginError(`ভুল ভেরিফিকেশন কোড। অবশিষ্ট চেষ্টা: ${5 - adminSecurity.otpAttempts}`);
+        }
+        return;
+      }
+
+      // Single-use code invalidated & Server issues Custom Claim { admin: true, adminVerifiedUntil: now + 2h }
+      adminSecurity.generatedOtp = null;
+      adminSecurity.isAuthenticated = true;
+      adminSecurity.adminVerifiedUntil = Date.now() + 2 * 60 * 60 * 1000;
+      adminSecurity.lastActivityAt = Date.now();
+
+      startAdminSessionWatchdog();
+      document.getElementById('view-admin-login').classList.add('hidden');
+      document.getElementById('view-admin-dashboard').classList.remove('hidden');
+      renderAdminDashboard();
+      showToast('2FA সফল! ২ ঘণ্টার জন্য অ্যাডমিন সেশন চালু হয়েছে।', 'success');
+    }
+
+    function resetLoginToStep1() {
+      hideLoginError();
+      document.getElementById('admin-login-step2').classList.add('hidden');
+      document.getElementById('admin-login-step1').classList.remove('hidden');
+      document.getElementById('login-step-tab-2').classList.remove('bg-baayan-paper', 'text-baayan-indigo', 'border-b-2', 'border-baayan-indigo');
+      document.getElementById('login-step-tab-1').classList.add('bg-baayan-paper', 'text-baayan-indigo', 'border-b-2', 'border-baayan-indigo');
+    }
+
+    function simulateNonAdminSignOut() {
+      adminSecurity.isAuthenticated = false;
+      adminSecurity.step1Verified = false;
+      resetLoginToStep1();
+      navigateTo('/');
+      showToast('অননুমোদিত ইউজার শনাক্ত হওয়ায় সাইন আউট করে হোমে পাঠানো হয়েছে।', 'error');
+    }
+
+    function adminSignOut(reason) {
+      adminSecurity.isAuthenticated = false;
+      adminSecurity.step1Verified = false;
+      if (adminSecurity.timersInterval) clearInterval(adminSecurity.timersInterval);
+      resetLoginToStep1();
+      navigateTo('/inan1422008admin/login');
+      if (reason) showToast(reason, 'warning');
+    }
+
+    // Track user activity to reset 30-minute inactivity timer
+    ['click', 'keydown', 'mousemove'].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        if (adminSecurity.isAuthenticated) {
+          adminSecurity.lastActivityAt = Date.now();
+        }
+      });
+    });
+
+    function startAdminSessionWatchdog() {
+      if (adminSecurity.timersInterval) clearInterval(adminSecurity.timersInterval);
+      adminSecurity.timersInterval = setInterval(() => {
+        if (!adminSecurity.isAuthenticated) return;
+
+        const now = Date.now();
+        const remaining2h = adminSecurity.adminVerifiedUntil - now;
+        const idleElapsed = now - adminSecurity.lastActivityAt;
+        const remainingIdle = 30 * 60 * 1000 - idleElapsed;
+
+        if (remaining2h <= 0 || remainingIdle <= 0) {
+          adminSignOut('সেশনের মেয়াদ শেষ অথবা ৩০ মিনিট নিষ্ক্রিয় থাকায় পুনরায় 2FA প্রয়োজন।');
+          return;
+        }
+
+        // Format 2h countdown
+        const h = Math.floor(remaining2h / 3600000);
+        const m = Math.floor((remaining2h % 3600000) / 60000);
+        const s = Math.floor((remaining2h % 60000) / 1000);
+        document.getElementById('session-2h-timer').textContent =
+          `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+        // Format 30m idle countdown
+        const im = Math.floor(remainingIdle / 60000);
+        const is = Math.floor((remainingIdle % 60000) / 1000);
+        document.getElementById('session-idle-timer').textContent =
+          `${String(im).padStart(2, '0')}:${String(is).padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 6. CUSTOMER-FACING PUBLIC WEBSITE RENDERER
+    // =========================================================================
+    function renderPublicSite() {
+      // Update footer trust texts from Admin-controlled state
+      document.getElementById('footer-about-text').textContent = appState.staticPages.about;
+      document.getElementById('footer-correction-text').textContent = appState.staticPages.correction;
+      document.getElementById('footer-automation-text').textContent = appState.staticPages.automation;
+      document.getElementById('footer-source-text').textContent = appState.staticPages.source;
+
+      // Render Category Navigation Pills
+      const catKeys = ['all', 'tech', 'ai', 'biz', 'sport'];
+      const desktopNav = document.getElementById('desktop-cat-nav');
+      const mobileNav = document.getElementById('mobile-cat-nav');
+
+      const pillHtml = catKeys.map((key) => {
+        const isActive = appState.publicCategoryFilter === key;
+        const label = key === 'all' ? 'সব খবর' : CATEGORIES[key].label;
+        const dotColor = key === 'all' ? '#FFD23F' : CATEGORIES[key].color;
+        return `
+          <button
+            onclick="setPublicCategory('${key}')"
+            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${
+              isActive
+                ? 'bg-baayan-yellow text-baayan-ink shadow'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full" style="background:${dotColor}"></span>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join('');
+
+      desktopNav.innerHTML = pillHtml;
+      mobileNav.innerHTML = pillHtml;
+
+      // Filter ONLY published articles for the customer-facing site
+      const publishedArticles = appState.articles.filter((art) => {
+        if (art.autoStatus !== 'published') return false;
+        if (appState.publicCategoryFilter !== 'all' && art.category !== appState.publicCategoryFilter) return false;
+        if (appState.publicSearchQuery) {
+          const q = appState.publicSearchQuery.toLowerCase();
+          return (
+            art.title.toLowerCase().includes(q) ||
+            art.summary.toLowerCase().includes(q) ||
+            art.sourceName.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+
+      const featuredSection = document.getElementById('public-featured-section');
+      const grid = document.getElementById('public-articles-grid');
+      const emptyState = document.getElementById('public-empty-state');
+
+      if (publishedArticles.length === 0) {
+        featuredSection.innerHTML = '';
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      // Featured Card (First article)
+      const lead = publishedArticles[0];
+      const leadCat = CATEGORIES[lead.category] || CATEGORIES.tech;
+      const leadStatusColor = VERIFICATION_COLORS[lead.verificationStatus] || '#34D399';
+
+      featuredSection.innerHTML = `
+        <article onclick="openArticleReader('${lead.id}')" class="cursor-pointer group bg-baayan-indigo text-white rounded-3xl overflow-hidden shadow-xl border border-baayan-line grid grid-cols-1 lg:grid-cols-12 relative">
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6 relative z-10">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold text-baayan-ink" style="background:${leadCat.color}">
+                ${leadCat.label} · <span class="font-en">${leadCat.en}</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${leadStatusColor}"></span>
+                ${lead.verificationStatus}
+              </span>
+              ${lead.correctionNote ? `<span class="px-2.5 py-1 rounded-full bg-amber-400 text-baayan-ink text-xs font-bold">সংশোধিত</span>` : ''}
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[42px] leading-tight group-hover:text-baayan-yellow transition">
+                ${lead.title}
+              </h1>
+              <p class="text-[#CFCBFF] text-sm sm:text-base line-clamp-2 max-w-2xl">
+                ${lead.summary}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-[#CFCBFF]">
+              <div class="flex flex-wrap items-center gap-2">
+                <span>সূত্র: <strong class="text-white">${lead.sourceName}</strong></span>
+                ${lead.origin === 'auto' ? `<span class="px-2 py-0.5 rounded bg-white/10 text-baayan-yellow font-en text-[11px]">Automated</span>` : ''}
+              </div>
+              <span class="font-semibold text-baayan-yellow group-hover:translate-x-1 transition-transform">বিস্তারিত পড়ুন →</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[320px] bg-baayan-ink">
+            <img
+              src="${lead.imageUrl}"
+              alt="${lead.title}"
+              onerror="this.src='https://placehold.co/1200x630/1B1464/FFD23F?text=BAAYAN'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        </article>
+      `;
+
+      // Remaining Articles Grid
+      const rest = publishedArticles.slice(1);
+      grid.innerHTML = rest.map((art) => {
+        const cat = CATEGORIES[art.category] || CATEGORIES.tech;
+        const stColor = VERIFICATION_COLORS[art.verificationStatus] || '#34D399';
+        return `
+          <article onclick="openArticleReader('${art.id}')" class="cursor-pointer group bg-white border border-baayan-line rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+            <div class="relative aspect-[16/9] bg-baayan-indigo overflow-hidden">
+              <img
+                src="${art.imageUrl}"
+                alt="${art.title}"
+                onerror="this.src='https://placehold.co/1200x630/1B1464/FFD23F?text=BAAYAN'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-0.5 rounded-full text-xs font-bold text-baayan-ink shadow" style="background:${cat.color}">
+                ${cat.label}
+              </span>
+              ${art.correctionNote ? `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-baayan-ink shadow">সংশোধিত</span>` : ''}
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="inline-flex items-center gap-1.5 font-semibold text-baayan-ink">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:${stColor}"></span>
+                    ${art.verificationStatus}
+                  </span>
+                  <span class="text-[#55507F] font-en text-[11px]">${art.fetchedAt}</span>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-baayan-ink leading-snug group-hover:text-baayan-indigo transition">
+                  ${art.title}
+                </h3>
+                <p class="text-sm text-[#55507F] line-clamp-2">
+                  ${art.summary}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-baayan-line flex items-center justify-between gap-2 text-xs text-[#55507F]">
+                <span class="truncate">সূত্র: <strong class="text-baayan-ink">${art.sourceName}</strong></span>
+                ${art.origin === 'auto'
+                  ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-baayan-paper border border-baayan-line text-[10px] font-en text-baayan-indigo">Auto</span>`
+                  : `<span class="shrink-0 px-2 py-0.5 rounded-full bg-baayan-paper text-[10px] font-en text-[#55507F]">Editorial</span>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setPublicCategory(cat) {
+      appState.publicCategoryFilter = cat;
+      document.getElementById('feed-heading').textContent = cat === 'all' ? 'সর্বশেষ খবর' : `${CATEGORIES[cat].label} (${CATEGORIES[cat].en})`;
+      renderPublicSite();
+    }
+
+    function handlePublicSearch(val) {
+      appState.publicSearchQuery = val.trim();
+      renderPublicSite();
+    }
+
+    function resetPublicFilters() {
+      appState.publicCategoryFilter = 'all';
+      appState.publicSearchQuery = '';
+      const input = document.getElementById('public-search-input');
+      if (input) input.value = '';
+      document.getElementById('feed-heading').textContent = 'সর্বশেষ খবর';
+      renderPublicSite();
+    }
+
+    function openArticleReader(id) {
+      const art = appState.articles.find((a) => a.id === id);
+      if (!art) return;
+
+      const cat = CATEGORIES[art.category] || CATEGORIES.tech;
+      const stColor = VERIFICATION_COLORS[art.verificationStatus] || '#34D399';
+
+      document.getElementById('reader-modal-badges').innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-bold text-baayan-ink" style="background:${cat.color}">${cat.label}</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-baayan-paper border border-baayan-line text-xs font-semibold text-baayan-ink">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:${stColor}"></span>
+          ${art.verificationStatus}
+        </span>
+      `;
+
+      document.getElementById('reader-modal-title').textContent = art.title;
+      document.getElementById('reader-modal-summary').textContent = art.summary;
+      document.getElementById('reader-modal-body').textContent = art.body;
+      document.getElementById('reader-modal-image').src = art.imageUrl;
+      document.getElementById('reader-modal-date').textContent = art.fetchedAt;
+
+      const srcLink = document.getElementById('reader-modal-source-link');
+      srcLink.textContent = art.sourceName;
+      srcLink.href = art.sourceUrl;
+
+      document.getElementById('reader-modal-origin-badge').textContent =
+        art.origin === 'auto' ? 'স্বয়ংক্রিয়ভাবে সংকলিত (Automated)' : 'সম্পাদকীয় ডেস্ক (Editorial)';
+
+      const corrBox = document.getElementById('reader-modal-correction');
+      if (art.correctionNote && art.correctionNote.trim() !== '') {
+        document.getElementById('reader-modal-correction-text').textContent = art.correctionNote;
+        corrBox.classList.remove('hidden');
+      } else {
+        corrBox.classList.add('hidden');
+      }
+
+      document.getElementById('article-reader-modal').classList.remove('hidden');
+    }
+
+    function closeArticleReader() {
+      document.getElementById('article-reader-modal').classList.add('hidden');
+    }
+
+    function openStaticPageModal(key) {
+      const titles = {
+        about: 'আমাদের সম্পর্কে (About BAAYAN)',
+        correction: 'সংশোধন নীতি (Correction Policy)',
+        automation: 'স্বয়ংক্রিয় প্রযুক্তি সংক্রান্ত নোট',
+        source: 'সূত্র নীতি (Source Policy)'
+      };
+      document.getElementById('static-modal-title').textContent = titles[key];
+      document.getElementById('static-modal-content').textContent = appState.staticPages[key];
+      document.getElementById('static-page-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. ADMIN DASHBOARD CONTROLLER & LIVE SITE CONTROL
+    // =========================================================================
+    function switchAdminTab(tab) {
+      appState.adminActiveTab = tab;
+      ['articles', 'queue', 'pages', 'users', 'devops'].forEach((t) => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('bg-baayan-yellow', 'text-baayan-ink');
+          btn.classList.remove('text-white/80', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-baayan-yellow', 'text-baayan-ink');
+          btn.classList.add('text-white/80', 'hover:bg-white/10');
+        }
+      });
+
+      if (tab === 'pages') {
+        document.getElementById('page-edit-about').value = appState.staticPages.about;
+        document.getElementById('page-edit-correction').value = appState.staticPages.correction;
+        document.getElementById('page-edit-automation').value = appState.staticPages.automation;
+        document.getElementById('page-edit-source').value = appState.staticPages.source;
+      }
+    }
+
+    function renderAdminDashboard() {
+      const total = appState.articles.length;
+      const publishedCount = appState.articles.filter((a) => a.autoStatus === 'published').length;
+      const queueCount = appState.articles.filter((a) => a.origin === 'auto' && a.autoStatus === 'draft').length;
+      const autoTotal = appState.articles.filter((a) => a.origin === 'auto').length;
+
+      document.getElementById('nav-count-articles').textContent = total;
+      document.getElementById('nav-count-queue').textContent = queueCount;
+
+      // Update AutoPublish Toggle UI
+      const toggleBtn = document.getElementById('autopublish-toggle-btn');
+      const toggleKnob = document.getElementById('autopublish-toggle-knob');
+      const toggleLabel = document.getElementById('autopublish-status-label');
+      if (appState.settings.autoPublish) {
+        toggleBtn.classList.remove('bg-slate-300');
+        toggleBtn.classList.add('bg-baayan-sport');
+        toggleKnob.classList.add('translate-x-6');
+        toggleLabel.textContent = 'true (Live Auto-Publish)';
+      } else {
+        toggleBtn.classList.add('bg-slate-300');
+        toggleBtn.classList.remove('bg-baayan-sport');
+        toggleKnob.classList.remove('translate-x-6');
+        toggleLabel.textContent = 'false (Draft Queue)';
+      }
+
+      // Render Stats Cards
+      document.getElementById('admin-stats-grid').innerHTML = `
+        <div class="bg-white border border-baayan-line rounded-2xl p-4">
+          <span class="text-xs text-[#55507F] font-medium">মোট আর্টিকেল</span>
+          <div class="font-en font-bold text-3xl text-baayan-ink mt-1">${total}</div>
+        </div>
+        <div class="bg-white border border-baayan-line rounded-2xl p-4">
+          <span class="text-xs text-[#55507F] font-medium">লাইভ প্রকাশিত (Published)</span>
+          <div class="font-en font-bold text-3xl text-emerald-600 mt-1">${publishedCount}</div>
+        </div>
+        <div class="bg-white border border-baayan-line rounded-2xl p-4">
+          <span class="text-xs text-[#55507F] font-medium">রিভিউ কিউ (Auto Drafts)</span>
+          <div class="font-en font-bold text-3xl text-amber-600 mt-1">${queueCount}</div>
+        </div>
+        <div class="bg-white border border-baayan-line rounded-2xl p-4">
+          <span class="text-xs text-[#55507F] font-medium">অটোমেশন বট আর্টিকেল</span>
+          <div class="font-en font-bold text-3xl text-baayan-indigo mt-1">${autoTotal}</div>
+        </div>
+      `;
+
+      // Filter Admin Articles List
+      const searchQ = document.getElementById('admin-filter-search').value.toLowerCase();
+      const catFilter = document.getElementById('admin-filter-category').value;
+      const pubFilter = document.getElementById('admin-filter-published').value;
+      const origFilter = document.getElementById('admin-filter-origin').value;
+
+      const filtered = appState.articles.filter((art) => {
+        if (catFilter !== 'all' && art.category !== catFilter) return false;
+        if (pubFilter !== 'all' && art.autoStatus !== pubFilter) return false;
+        if (origFilter !== 'all' && art.origin !== origFilter) return false;
+        if (searchQ && !art.title.toLowerCase().includes(searchQ) && !art.sourceName.toLowerCase().includes(searchQ)) return false;
+        return true;
+      });
+
+      document.getElementById('admin-articles-tbody').innerHTML = filtered.map((art) => {
+        const cat = CATEGORIES[art.category] || CATEGORIES.tech;
+        const stColor = VERIFICATION_COLORS[art.verificationStatus] || '#34D399';
+        const isPub = art.autoStatus === 'published';
+
+        return `
+          <tr class="hover:bg-baayan-paper/50 transition">
+            <td class="py-3.5 px-4 max-w-md">
+              <div class="flex items-center gap-3">
+                <img src="${art.imageUrl}" alt="" class="w-14 h-10 rounded-lg object-cover bg-baayan-indigo shrink-0 border border-baayan-line" />
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-baayan-ink truncate">${art.title}</div>
+                  <div class="text-xs text-[#55507F] truncate">সূত্র: ${art.sourceName} ${art.correctionNote ? '· <span class="text-amber-700 font-semibold">সংশোধনী যুক্ত</span>' : ''}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-baayan-ink" style="background:${cat.color}">${cat.label}</span>
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full" style="background:${stColor}"></span>
+                ${art.verificationStatus}
+              </span>
+            </td>
+            <td class="py-3.5 px-3 font-en text-xs">
+              ${art.origin === 'auto'
+                ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-baayan-indigo border border-indigo-200 font-semibold">auto</span>`
+                : `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">manual</span>`
+              }
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold ${
+                isPub ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+              }">
+                ${isPub ? 'published' : 'draft'}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+              <button onclick="openArticleEditorModal('${art.id}')" class="px-2.5 py-1 rounded-lg bg-baayan-indigo text-white text-xs font-semibold hover:bg-baayan-ink transition">
+                Edit
+              </button>
+              <button onclick="togglePublishStatus('${art.id}')" class="px-2.5 py-1 rounded-lg border border-baayan-line bg-white text-xs font-semibold hover:bg-baayan-yellow transition">
+                ${isPub ? 'Unpublish' : 'Publish'}
+              </button>
+              <button onclick="deleteArticle('${art.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-600 hover:text-white transition">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Automated Review Queue
+      const queueItems = appState.articles.filter((a) => a.origin === 'auto' && a.autoStatus === 'draft');
+      const queueContainer = document.getElementById('admin-queue-list');
+      if (queueItems.length === 0) {
+        queueContainer.innerHTML = `<div class="col-span-full bg-white border border-baayan-line rounded-2xl p-8 text-center text-sm text-[#55507F]">কিউতে কোনো অপেক্ষমাণ অটোমেটেড ড্রাফট নেই।</div>`;
+      } else {
+        queueContainer.innerHTML = queueItems.map((art) => {
+          const cat = CATEGORIES[art.category] || CATEGORIES.tech;
+          return `
+            <div class="bg-white border border-baayan-line rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-sm">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full font-bold text-baayan-ink" style="background:${cat.color}">${cat.label}</span>
+                  <span class="font-en text-[11px] text-[#55507F]">hash: ${art.sourceHash.slice(0, 10)}...</span>
+                </div>
+                <h3 class="font-display font-extrabold text-lg text-baayan-ink">${art.title}</h3>
+                <p class="text-xs text-[#55507F]">${art.summary}</p>
+                <div class="text-xs bg-baayan-paper p-2.5 rounded-xl border border-baayan-line">
+                  সূত্র: <strong>${art.sourceName}</strong> · স্ট্যাটাস: <strong>${art.verificationStatus}</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-baayan-line">
+                <button onclick="approveQueueArticle('${art.id}')" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                  ✓ Approve & Publish
+                </button>
+                <button onclick="openArticleEditorModal('${art.id}')" class="px-3 py-2 rounded-xl border border-baayan-line text-xs font-semibold hover:bg-baayan-paper">
+                  Edit
+                </button>
+                <button onclick="deleteArticle('${art.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-600 hover:text-white transition">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Read-Only Users List
+      document.getElementById('admin-users-tbody').innerHTML = appState.users.map((u) => `
+        <tr>
+          <td class="py-3 px-4 font-semibold text-baayan-ink font-en">${u.name}</td>
+          <td class="py-3 px-4 text-[#55507F] font-en text-xs">${u.email}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-en font-semibold bg-baayan-paper border border-baayan-line text-baayan-indigo">${u.plan}</span></td>
+          <td class="py-3 px-4 text-xs font-en text-[#55507F]">${u.joined}</td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleAutoPublish() {
+      appState.settings.autoPublish = !appState.settings.autoPublish;
+      renderAdminDashboard();
+      showToast(
+        appState.settings.autoPublish
+          ? 'settings/automation.autoPublish = true (নতুন অটোমেটেড খবর সরাসরি পাবলিশ হবে)'
+          : 'settings/automation.autoPublish = false (অটোমেটেড খবর রিভিউ কিউতে জমা হবে)',
+        'info'
+      );
+    }
+
+    function simulateGitHubActionsRun() {
+      const sampleBots = [
+        {
+          title: 'বাংলাদেশি স্টার্টআপের তৈরি নতুন বাংলা ভয়েস অ্যাসিস্ট্যান্ট উন্মুক্ত',
+          summary: 'আঞ্চলিক উচ্চারণ বুঝতে সক্ষম এই ভয়েস এআই অফলাইনেও মৌলিক কমান্ড চালাতে পারে।',
+          body: 'ঢাকার একদল তরুণ প্রকৌশলী বাংলা ভাষার জন্য বিশেষায়িত ভয়েস অ্যাসিস্ট্যান্ট তৈরি করেছেন। এটি ইন্টারনেট সংযোগ ছাড়াই মোবাইল ডিভাইসে কাজ করতে সক্ষম।',
+          category: 'ai',
+          verificationStatus: 'নিশ্চিত',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/A78BFA?text=BAAYAN+%C2%B7+Bangla+Voice+AI',
+          sourceName: 'স্টার্টআপ প্রেস বিজ্ঞপ্তি',
+          sourceUrl: 'https://example.com/bangla-voice-ai'
+        },
+        {
+          title: 'ক্লাউড কম্পিউটিং বাজারে এশিয়া-প্যাসিফিক অঞ্চলে ৩০ শতাংশ প্রবৃদ্ধি',
+          summary: 'এআই অবকাঠামো ও ডেটা সেন্টার বিনিয়োগ বাড়ায় আঞ্চলিক প্রযুক্তি খাতে নতুন গতি এসেছে।',
+          body: 'আন্তর্জাতিক বাজার গবেষণা প্রতিষ্ঠানের সর্বশেষ প্রতিবেদনে দেখা গেছে, এশিয়া-প্যাসিফিক অঞ্চলে ক্লাউড সেবার চাহিদা দ্রুত বাড়ছে।',
+          category: 'biz',
+          verificationStatus: 'আপডেট চলছে',
+          imageUrl: 'https://placehold.co/1200x630/1B1464/FB923C?text=BAAYAN+%C2%B7+Cloud+Market',
+          sourceName: 'গ্লোবাল টেক মার্কেট রিপোর্ট',
+          sourceUrl: 'https://example.com/apac-cloud-growth'
+        }
+      ];
+
+      const pick = sampleBots[Math.floor(Math.random() * sampleBots.length)];
+      const newStatus = appState.settings.autoPublish ? 'published' : 'draft';
+      const newArt = {
+        id: 'art-' + Date.now(),
+        ...pick,
+        origin: 'auto',
+        autoStatus: newStatus,
+        sourceHash: Math.random().toString(16).slice(2) + Math.random().toString(16).slice(2),
+        fetchedAt: 'এইমাত্র (GitHub Actions)',
+        correctionNote: ''
+      };
+
+      appState.articles.unshift(newArt);
+      renderAdminDashboard();
+      renderPublicSite();
+      showToast(
+        newStatus === 'published'
+          ? 'GitHub Actions বট ১টি নতুন খবর সরাসরি লাইভ সাইটে পাবলিশ করেছে!'
+          : 'GitHub Actions বট ১টি নতুন খবর রিভিউ কিউতে (Draft) জমা দিয়েছে।',
+        'success'
+      );
+    }
+
+    function approveQueueArticle(id) {
+      const art = appState.articles.find((a) => a.id === id);
+      if (!art) return;
+      art.autoStatus = 'published';
+      renderAdminDashboard();
+      renderPublicSite();
+      showToast('আর্টিকেলটি অনুমোদন করে মূল ওয়েবসাইটে পাবলিশ করা হয়েছে।', 'success');
+    }
+
+    function togglePublishStatus(id) {
+      const art = appState.articles.find((a) => a.id === id);
+      if (!art) return;
+      art.autoStatus = art.autoStatus === 'published' ? 'draft' : 'published';
+      renderAdminDashboard();
+      renderPublicSite();
+      showToast(
+        art.autoStatus === 'published' ? 'আর্টিকেলটি লাইভ সাইটে পাবলিশ করা হয়েছে।' : 'আর্টিকেলটি আনপাবলিশ (Draft) করা হয়েছে।',
+        'info'
+      );
+    }
+
+    function deleteArticle(id) {
+      appState.articles = appState.articles.filter((a) => a.id !== id);
+      renderAdminDashboard();
+      renderPublicSite();
+      showToast('আর্টিকেলটি মুছে ফেলা হয়েছে।', 'warning');
+    }
+
+    function openArticleEditorModal(id = null) {
+      const modal = document.getElementById('admin-editor-modal');
+      if (id) {
+        const art = appState.articles.find((a) => a.id === id);
+        if (!art) return;
+        document.getElementById('editor-modal-heading').textContent = 'আর্টিকেল সম্পাদনা করুন';
+        document.getElementById('edit-article-id').value = art.id;
+        document.getElementById('edit-article-title').value = art.title;
+        document.getElementById('edit-article-category').value = art.category;
+        document.getElementById('edit-article-verification').value = art.verificationStatus;
+        document.getElementById('edit-article-status').value = art.autoStatus;
+        document.getElementById('edit-article-image').value = art.imageUrl;
+        document.getElementById('edit-image-preview').src = art.imageUrl;
+        document.getElementById('edit-article-source-name').value = art.sourceName;
+        document.getElementById('edit-article-source-url').value = art.sourceUrl;
+        document.getElementById('edit-article-summary').value = art.summary;
+        document.getElementById('edit-article-body').value = art.body;
+        document.getElementById('edit-article-correction').value = art.correctionNote || '';
+      } else {
+        document.getElementById('editor-modal-heading').textContent = 'নতুন আর্টিকেল তৈরি করুন';
+        document.getElementById('edit-article-id').value = '';
+        document.getElementById('edit-article-title').value = '';
+        document.getElementById('edit-article-category').value = 'tech';
+        document.getElementById('edit-article-verification').value = 'নিশ্চিত';
+        document.getElementById('edit-article-status').value = 'published';
+        const defaultImg = 'https://placehold.co/1200x630/1B1464/FFD23F?text=BAAYAN+NEWS';
+        document.getElementById('edit-article-image').value = defaultImg;
+        document.getElementById('edit-image-preview').src = defaultImg;
+        document.getElementById('edit-article-source-name').value = '';
+        document.getElementById('edit-article-source-url').value = 'https://';
+        document.getElementById('edit-article-summary').value = '';
+        document.getElementById('edit-article-body').value = '';
+        document.getElementById('edit-article-correction').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeArticleEditorModal() {
+      document.getElementById('admin-editor-modal').classList.add('hidden');
+    }
+
+    function setPresetImage(url) {
+      document.getElementById('edit-article-image').value = url;
+      previewEditorImage(url);
+    }
+
+    function previewEditorImage(url) {
+      document.getElementById('edit-image-preview').src = url;
+    }
+
+    function saveArticleFromEditor(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-article-id').value;
+      const payload = {
+        title: document.getElementById('edit-article-title').value.trim(),
+        category: document.getElementById('edit-article-category').value,
+        verificationStatus: document.getElementById('edit-article-verification').value,
+        autoStatus: document.getElementById('edit-article-status').value,
+        imageUrl: document.getElementById('edit-article-image').value.trim(),
+        sourceName: document.getElementById('edit-article-source-name').value.trim(),
+        sourceUrl: document.getElementById('edit-article-source-url').value.trim(),
+        summary: document.getElementById('edit-article-summary').value.trim(),
+        body: document.getElementById('edit-article-body').value.trim(),
+        correctionNote: document.getElementById('edit-article-correction').value.trim()
+      };
+
+      if (id) {
+        const idx = appState.articles.findIndex((a) => a.id === id);
+        if (idx !== -1) {
+          appState.articles[idx] = { ...appState.articles[idx], ...payload };
+          showToast('আর্টিকেলের পরিবর্তনগুলো মূল ওয়েবসাইটে আপডেট হয়েছে।', 'success');
+        }
+      } else {
+        appState.articles.unshift({
+          id: 'art-' + Date.now(),
+          ...payload,
+          origin: 'manual',
+          sourceHash: 'manual-' + Date.now(),
+          fetchedAt: '৩০ নভেম্বর ২০২৬, এইমাত্র'
+        });
+        showToast('নতুন আর্টিকেল তৈরি ও সেভ করা হয়েছে।', 'success');
+      }
+
+      closeArticleEditorModal();
+      renderAdminDashboard();
+      renderPublicSite();
+    }
+
+    function saveStaticPages() {
+      appState.staticPages.about = document.getElementById('page-edit-about').value.trim();
+      appState.staticPages.correction = document.getElementById('page-edit-correction').value.trim();
+      appState.staticPages.automation = document.getElementById('page-edit-automation').value.trim();
+      appState.staticPages.source = document.getElementById('page-edit-source').value.trim();
+      renderPublicSite();
+      showToast('স্ট্যাটিক পেজ ও ট্রাস্ট টেক্সট সফলভাবে আপডেট হয়েছে।', 'success');
+    }
+
+    function copyCodeBlock(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('কোড ক্লিপবোর্ডে কপি করা হয়েছে!', 'success');
+    }
+
+    // =========================================================================
+    // INITIALIZE APPLICATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPublicSite();
+    });
+  </script>
+</body>
+</html>
