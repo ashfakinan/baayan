@@ -11,30 +11,42 @@ const SECRET_LOGIN_PATH = '/inan1422008admin/login';
 const SECRET_ADMIN_PREFIX = '/inan1422008admin';
 const SESSION_DURATION_MS = 2 * 60 * 60 * 1000;
 
+function getEffectiveRoute(): string {
+  const hash = window.location.hash.replace(/^#/, '');
+  if (hash.startsWith(SECRET_ADMIN_PREFIX)) {
+    return hash;
+  }
+  return window.location.pathname;
+}
+
 function isAdminPath(pathname: string): boolean {
   return pathname === SECRET_LOGIN_PATH || pathname.startsWith(SECRET_ADMIN_PREFIX);
 }
 
 export default function App() {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname);
+  const [pathname, setPathname] = useState<string>(() => getEffectiveRoute());
   const [verifiedAdmin, setVerifiedAdmin] = useState<{
     user: User;
     adminVerifiedUntil: number;
   } | null>(null);
 
   const navigate = useCallback((to: string) => {
-    if (window.location.pathname !== to) {
+    if (window.location.pathname !== to || window.location.hash) {
       window.history.pushState({}, '', to);
     }
     setPathname(to);
   }, []);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setPathname(window.location.pathname);
+    const handleRouteChange = () => {
+      setPathname(getEffectiveRoute());
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', handleRouteChange);
+    window.addEventListener('hashchange', handleRouteChange);
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+      window.removeEventListener('hashchange', handleRouteChange);
+    };
   }, []);
 
   // Revalidate admin session against Firestore security rules when on admin route
