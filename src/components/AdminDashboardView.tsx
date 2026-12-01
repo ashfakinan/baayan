@@ -477,6 +477,18 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         </nav>
 
         <div className="mt-auto p-4 border-t border-white/10 space-y-2">
+          <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[11px] space-y-1 text-[#CFCBFF]">
+            <div className="font-semibold text-white">প্রোডাকশন লিংক</div>
+            <a
+              href="https://baayan-omega.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block truncate text-[#FFD23F] hover:underline font-mono"
+            >
+              baayan-omega.vercel.app
+            </a>
+            <div className="truncate font-mono text-white/70">/inan1422008admin/login</div>
+          </div>
           <button
             type="button"
             onClick={onViewPublic}
