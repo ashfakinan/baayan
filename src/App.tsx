@@ -4,12 +4,14 @@ import { doc, getDocFromServer } from 'firebase/firestore';
 import { auth, db } from './lib/firebase';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PublicNewsView } from './components/PublicNewsView';
+import { ArticlePage } from './components/ArticlePage';
 import { AdminLoginView } from './components/AdminLoginView';
 import { AdminDashboardView } from './components/AdminDashboardView';
 
 const SECRET_LOGIN_PATH = '/inan1422008admin/login';
 const SECRET_ADMIN_PREFIX = '/inan1422008admin';
 const SESSION_DURATION_MS = 2 * 60 * 60 * 1000;
+const ARTICLE_ROUTE = /^\/a\/([a-zA-Z0-9_-]{1,128})\/?$/;
 
 function getEffectiveRoute(): string {
   const hash = window.location.hash.replace(/^#/, '');
@@ -101,25 +103,29 @@ export default function App() {
     navigate(SECRET_LOGIN_PATH);
   }, [navigate]);
 
-  return (
-    <ErrorBoundary>
-      {isAdminPath(pathname) ? (
-        verifiedAdmin && verifiedAdmin.adminVerifiedUntil > Date.now() ? (
-          <AdminDashboardView
-            user={verifiedAdmin.user}
-            adminVerifiedUntil={verifiedAdmin.adminVerifiedUntil}
-            onSessionExpired={handleSessionExpired}
-            onViewPublic={() => navigate('/')}
-          />
-        ) : (
-          <AdminLoginView
-            onVerifiedAdmin={handleVerifiedAdmin}
-            onRedirectHome={handleRedirectHome}
-          />
-        )
+  const articleMatch = pathname.match(ARTICLE_ROUTE);
+
+  let content;
+  if (isAdminPath(pathname)) {
+    content =
+      verifiedAdmin && verifiedAdmin.adminVerifiedUntil > Date.now() ? (
+        <AdminDashboardView
+          user={verifiedAdmin.user}
+          adminVerifiedUntil={verifiedAdmin.adminVerifiedUntil}
+          onSessionExpired={handleSessionExpired}
+          onViewPublic={() => navigate('/')}
+        />
       ) : (
-        <PublicNewsView />
-      )}
-    </ErrorBoundary>
-  );
+        <AdminLoginView
+          onVerifiedAdmin={handleVerifiedAdmin}
+          onRedirectHome={handleRedirectHome}
+        />
+      );
+  } else if (articleMatch) {
+    content = <ArticlePage id={articleMatch[1]} />;
+  } else {
+    content = <PublicNewsView />;
+  }
+
+  return <ErrorBoundary>{content}</ErrorBoundary>;
 }
