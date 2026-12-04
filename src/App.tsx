@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { doc, getDocFromServer } from 'firebase/firestore';
+import { Analytics } from '@vercel/analytics/react';
 import { auth, db } from './lib/firebase';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PublicNewsView } from './components/PublicNewsView';
@@ -127,5 +128,10 @@ export default function App() {
     content = <PublicNewsView />;
   }
 
-  return <ErrorBoundary>{content}</ErrorBoundary>;
+  return (
+    <ErrorBoundary>
+      {content}
+      <Analytics />
+    </ErrorBoundary>
+  );
 }
