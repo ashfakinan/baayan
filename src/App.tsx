@@ -7,6 +7,7 @@ import { PublicNewsView } from './components/PublicNewsView';
 import { ArticlePage } from './components/ArticlePage';
 import { AdminLoginView } from './components/AdminLoginView';
 import { AdminDashboardView } from './components/AdminDashboardView';
+import { Analytics } from '@vercel/analytics/react';
 
 const SECRET_LOGIN_PATH = '/inan1422008admin/login';
 const SECRET_ADMIN_PREFIX = '/inan1422008admin';
@@ -127,5 +128,10 @@ export default function App() {
     content = <PublicNewsView />;
   }
 
-  return <ErrorBoundary>{content}</ErrorBoundary>;
+  return (
+    <ErrorBoundary>
+      {content}
+      <Analytics />
+    </ErrorBoundary>
+  );
 }
